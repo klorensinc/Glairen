@@ -1,65 +1,59 @@
-# Glairen v10 — Backend təməli
+# Glairen v11.3.0 — Modular Control Center (GitHub Pages / Free-first)
 
-Bu qovluq Glairen üçün seçilmiş əsas backend arxitekturasını yaradır. Mövcud v9.1 frontend faylları saxlanılıb; backend ayrıca `backend/` qovluğundadır.
+## Əsas prinsiplər
+- GitHub Pages üzərindən statik yayımlama.
+- Məcburi backend, pullu hosting və pullu API yoxdur.
+- Mövcud məlumatlar əvvəlki IndexedDB/localStorage state mexanizmi ilə saxlanır.
+- Lokal AI üçün Ollama və ya OpenAI-uyğun lokal server yalnız `localhost`, `127.0.0.1` və ya `::1` ünvanında işlədilə bilər.
+- Mövcud xarici provayderlər istifadə olunarsa, onların öz kvota və ödəniş şərtləri qüvvədədir; Glairen heç bir pullu provayderi məcbur etmir.
 
-## Seçilən texnologiyalar
-- **Node.js 22 + TypeScript + NestJS 11** — əsas API və modul quruluşu.
-- **PostgreSQL 16 + pgvector** — hesablar, söhbətlər, mesajlar, istifadə statistikası və gələcək semantik yaddaş.
-- **Redis 7** — keş, limitlər və gələcək fon tapşırıqları.
-- **Docker Compose** — lokal PostgreSQL/Redis mühiti.
-- **Cloudflare Workers** — son mərhələdə edge gateway və yayım inteqrasiyası.
+## v11.3.0 — Modular Control Center
+- **Ayrıca xidmət səhifələri:** API Keys, Models & Router, Agents & Skills, Coding Tools, Tools, Plugins, Workflow Builder, Prompt Library və s. artıq uzun ümumi səhifədə scroll etmir; hər biri öz səhifəsində açılır və yalnız öz düymələrini göstərir.
+- **İdarəetmə mərkəzi:** menyuda `Control Center` — bütün xidmətlərin kartları. Hər səhifədə `← İdarəetmə mərkəzi` geri düyməsi var. Dərin keçidlər: `#/api`, `#/models`, `#/prompts` və s.
+- **Sabit sol menyu:** ≥1000px ekranda həmişə görünür; telefonda yenə açılan paneldir.
+- **Vahid versiya:** `glairen-app.js` içində `GLAIREN_VERSION` — başlıq, menyu, manifest, ixrac faylları eyni versiyanı göstərir (əvvəl 10.2.0 / 11.1.0 / 11.2.0 qarışıq idi).
+- **Xarici API xəbərdarlığı:** brauzerin standart `confirm` pəncərəsi əvəzinə Glairen pəncərəsi — hansı xidmətə (məs. Groq, api.groq.com) sorğu gedəcəyi göstərilir; "Ləğv et / Bir dəfə / Bu sessiya üçün". `localhost` (Ollama və s.) sorğularında soruşulmur.
+- Mövcud API açarları, modellər, söhbətlər və istifadəçi məlumatları dəyişməyib. Yeni pullu xidmətə bağlılıq yoxdur.
 
-Ən vacib qərar: başlanğıcda mikroservislər yox, **modul monolit**. Bu, kodu bir layihədə saxlayır, amma modulların sərhədlərini əvvəldən müəyyən edir. Böyüdükdə lazım olan modulu ayrıca servisə ayırmaq olar.
+## 20 modul
+1. Glairen Agent — tapşırıq planı və təsdiqlə mövcud modelə sorğu.
+2. Multimodal AI — mövcud chat əlavələri, PDF/Vault və dəstəklənən media imkanları; video analizi zəmanətli deyil.
+3. Smart Model Router — tapşırıq növünə görə mövcud aktiv provayderləri performans göstəriciləri ilə sıralayır.
+4. Memory Graph 2.0 — mövcud Knowledge Graph üzrə axtarış və əlaqələr.
+5. Research Browser — veb axtarışını açır, sorğu tarixçəsini lokal saxlayır; nəticə doğrulaması avtomatik deyil.
+6. Automation Center — lokal xatırlatmalar və brauzer bildirişləri.
+7. Dynamic Dashboard — istifadəçinin seçdiyi lokal sayğaclar.
+8. Security Lab — brauzer konfiqurasiyası və təhlükəsizlik yoxlama siyahısı; pentest deyil.
+9. Visual Thinking — mind-map mətninin yaradılması və ixracı.
+10. Learning Academy — lokal dərslər və irəliləyiş.
+11. Plugin Ecosystem — mövcud Extension Hub və Workflow Builder bağlantıları.
+12. System Intelligence — brauzer, storage və bağlantı diaqnostikası.
+13. Glairen AI OS — modullar üzrə vahid status paneli.
+14. Local AI Engine — loopback ünvanındakı OpenAI-uyğun lokal model serverini yoxlama və prompt göndərmə.
+15. Personal Intelligence — istifadəçinin özünün yazdığı seçimlərin sistem təlimatına əlavə edilməsi.
+16. Multi-Agent Collaboration — bir model sorğusunda tədqiqatçı/yoxlayıcı/yekunlaşdırıcı rollarının strukturlaşdırılması; müstəqil paralel agentlər deyil.
+17. Code Studio — kodu icra etməyən statik ilkin yoxlama və ixrac; tam linter/compiler deyil.
+18. Creative Intelligence — yaradıcı prompt kitabxanası; daxili şəkil/video generatoru deyil.
+19. Visual Workflow Engine — ardıcıl addımların qurulması və JSON ixracı; arbitrary kod icra etmir.
+20. AI Cost Intelligence — əl ilə daxil edilən xərclərin lokal qeydiyyatı və limit xəbərdarlığı; billing API-si deyil.
 
-## Lokal başladılma
+## Yeniləmə
+1. Köhnə Glairen-də Backup Center-dən tam JSON backup çıxar.
+2. ZIP-i ayrıca qovluğa çıxar.
+3. GitHub repository-də əvvəlki faylların üzərinə yenilərini yüklə və commit et.
+4. GitHub Pages Actions tamamlandıqdan sonra səhifəni yenilə. PWA köhnə faylları göstərərsə tətbiqi bağla və yenidən aç.
+5. Məlumatları qorumaq üçün eyni GitHub Pages origin-i və eyni brauzer profilini saxla.
 
-Tələblər: Node.js 22+, npm 10+, Docker Desktop və ya Docker Engine.
+## Məhdudiyyətlər
+- GitHub Pages statik hostinqdir. Brauzer bağlı olduqda server cron və daimi fon tapşırıqları işləyə bilməz.
+- Lokal AI üçün kompüterdə Ollama və CORS dəstəyi olan lokal server işləməlidir. Telefonda/local network xaricindən giriş açılmır.
+- Browser testləri Chromium tələb edir; GitHub Actions statik yoxlamaları Node/Python ilə aparır.
 
-```bash
-cd backend
-cp .env.example .env
-```
+## Testlər
+- `node --check glairen-app.js`
+- `node --check glairen-db.js`
+- `node --check glairen-sw.js`
+- `node --check worker.js`
+- `python -m unittest discover -s tests -p 'test_*.py' -v`
 
-`.env` daxilində `APP_SECRET` dəyərini ən azı 32 simvolluq təsadüfi mətnlə dəyiş. Sonra:
-
-```bash
-docker compose up -d
-npm install
-npm run prisma:generate
-npm run prisma:migrate
-npm run start:dev
-```
-
-Yoxlama: `http://localhost:3000/api/v1/health`
-
-Gözlənilən cavabda `ok: true` olmalıdır.
-
-## Vacib təhlükəsizlik qeydi
-`.env` faylını GitHub-a yükləmə. Real API açarlarını frontend JavaScript-ə yazma. `.env.example` yalnız boş nümunədir. Identity & Access API əlavə edilib: qeydiyyat, e-poçt təsdiqi, login, refresh rotation, logout, sessiyaların siyahısı/ləğvi, şifrə bərpası və dəyişdirilməsi. SMTP və APP_PUBLIC_URL konfiqurasiyası tələb olunur. Access token 15 dəqiqəlik JWT-dir; refresh tokenlər yalnız SHA-256 hash şəklində bazada saxlanılır; əvvəlki refresh tokenin təkrar istifadəsi aşkarlanarsa sessiya ləğv edilir.
-
-## Layihənin vəziyyəti
-Bu, **v10 backend foundation**-dır, hazır istehsal backend-i deyil. Arxitektura, lokal verilənlər bazası, ilkin cədvəllər, API başlanğıcı və sağlamlıq yoxlaması hazırdır. Cloudflare qəsdən son mərhələyə saxlanılıb.
-
-Ətraflı qərarlar: `docs/ARCHITECTURE.md`.
-
-## Identity & Access API (v10.1)
-
-Bütün yollar `/api/v1/identity` prefiksi altındadır.
-- `POST /register` — `{email,password,displayName?}`; minimum 12 simvolluq şifrə.
-- `POST /verify-email` — `{token}`.
-- `POST /login` — `{email,password}`.
-- `POST /refresh` və `POST /logout` — `{refreshToken}`.
-- `POST /forgot-password` — `{email}`; cavab hesabın mövcudluğunu açıqlamır.
-- `POST /reset-password` — `{token,password}`.
-- Bearer JWT tələb edən: `GET /sessions`, `DELETE /sessions/:id`, `POST /logout-all`, `POST /change-password` (`{currentPassword,newPassword}`), `GET /export`, `POST /delete-account` (`{password}`).
-
-SMTP_HOST, SMTP_USER, SMTP_PASS, SMTP_FROM və APP_PUBLIC_URL dəyərlərini `.env`-də doldurun. Real SMTP konfiqurasiyası olmadan qeydiyyat və bərpa e-poçtu göndərilmir. Refresh token hazırda API cavabında qaytarılır; production frontend onu localStorage əvəzinə təhlükəsiz HttpOnly cookie/BFF arxitekturasında saxlamalıdır. HTTPS, reverse-proxy trust konfiqurasiyası, CSRF müdafiəsi və e-poçt provayderinin SPF/DKIM/DMARC qurulması deploy zamanı tamamlanmalıdır.
-
-## Production təhlükəsizlik yoxlama siyahısı
-
-- API yalnız HTTPS arxasında yayımlanmalıdır; `CORS_ORIGINS`-ə yalnız dəqiq frontend origin-ləri yazın.
-- Access token yalnız Authorization Bearer başlığında istifadə olunur; refresh token API cavabında verildiyi üçün frontend-də localStorage/sessionStorage-də saxlamayın. Tövsiyə edilən istehsal quruluşu BFF/HttpOnly Secure SameSite cookie-dir. Cookie-yə keçdikdə CSRF token və Origin yoxlaması məcburidir. Bu buraxılışda cookie əsaslı autentifikasiya aktiv edilməyib, ona görə CSRF cookie müdafiəsi tətbiq edilmir.
-- XSS üçün frontend-də output escaping, təhlükəsiz DOM API-ləri, CSP və üçüncü tərəf skriptlərinin məhdudlaşdırılması tələb olunur; backend Helmet başlıqları aktivdir, lakin frontend XSS riskini təkbaşına aradan qaldırmır.
-- `GET /export` istifadəçinin hesab/söhbət/mesaj/istifadə məlumatlarını JSON qaytarır. `POST /delete-account` şifrə təsdiqi ilə hesabı deaktiv edir və profil məlumatlarını anonimləşdirir; maliyyə/audit saxlanma tələblərinə uyğun ayrıca retention siyasəti müəyyən edin.
-- Auth endpoint-lərində rate limit aktivdir. Production-da reverse proxy arxasında `trust proxy` konfiqurasiyasını düzgün qurun və Redis əsaslı paylaşılan limitləmə əlavə edin ki, çoxinstansiyalı deploy zamanı limitlər ortaq olsun.
-- SMTP provayderində SPF, DKIM, DMARC və göndərmə limitlərini qurun.
+Ətraflı nəticə: `TEST-REPORT-v11.3.0-AZ.md`.

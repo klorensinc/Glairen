@@ -1,0 +1,14 @@
+Glairen v11.3.0 — Modular Control Center
+
+Əlavə / dəyişiklik
+- Yeni "Control Center" səhifəsi (v5) və hər xidmət üçün ayrıca səhifə (PAGES xəritəsi, glairen-app.js).
+- Köhnə navigateMenu()/jump() scroll sistemi əvəz olundu: openPage(key) yalnız seçilmiş xidmətin bölmələrini göstərir, qalanları gizlədir.
+- "Peşəkar idarəetmə sistemi" bölməsi alt hissələrə (mgMonitor, mgUsage, mgPrompts, mgWorkflows, mgBackup, mgBench, mgPlugins) ayrıldı; ID-lər saxlanıldı.
+- data-jump keçidləri jumpToId() ilə düzgün səhifəyə aparır.
+- Masaüstündə (>=1000px) sabit sol menyu.
+- Vahid versiya mənbəyi GLAIREN_VERSION; data-ver atributları ilə interfeys avtomatik yenilənir.
+- Xarici API qapısı: xidmət adı + host göstərilir; bir dəfə / sessiya / ləğv. Localhost istisna.
+- Brauzer cache: glairen-v1130, ?v=1130.
+- Testlər: tests/test_v113_modular.py əlavə edildi, köhnə navigasiya testləri yeni PAGES strukturuna uyğunlaşdırıldı.
+
+Dəyişməyib: API açarları, modellər, söhbətlər, IndexedDB sxemi, backend qovluğu.

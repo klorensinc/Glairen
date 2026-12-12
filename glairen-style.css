@@ -422,3 +422,47 @@ button:focus-visible,.nav-item:focus-visible{outline:2px solid var(--accent);out
 
 /* v10.3.0 Intelligence & Productivity */
 #v103CommandStats{grid-template-columns:repeat(3,minmax(0,1fr))}#v103CommandStats .v7result{text-align:center;margin:0}#v103CommandStats .v7result b{font-size:1.35rem}#v103VoiceText{min-height:130px}#v103CoreInfo{grid-template-columns:repeat(2,minmax(0,1fr))}#v103CoreInfo .v7result{margin:0}@media(max-width:520px){#v103CommandStats{grid-template-columns:repeat(2,minmax(0,1fr))}#v103CoreInfo{grid-template-columns:1fr}}
+
+/* ===== Glairen v11.3.0 — Modular Control Center ===== */
+.pg-hide{display:none!important}
+#v7mgmtSection.pg-parts>:not(.mgpart){display:none}
+#v2[data-page=api] #provider-fcc{display:none}
+#v2[data-page=coding] #prov>.card:not(#provider-fcc){display:none}
+.mgpart{margin-top:6px}
+.pagebar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 10px;margin:0 0 12px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px}
+.pagebar button.b{margin:0;white-space:nowrap;padding:8px 12px;font-size:14px}
+.pagebar-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.pagebar-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pagebar-t small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pagebar-v{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 8px}
+@media(max-width:520px){.pagebar{flex-wrap:wrap}.pagebar-t{order:3;flex-basis:100%}.pagebar-v{margin-left:auto}}
+.nav-item.active{background:color-mix(in srgb,var(--accent) 16%,var(--card));border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.cc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cc-label{grid-column:1/-1;margin-top:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cc-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:118px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--text);font:inherit;cursor:pointer;transition:transform .12s,border-color .12s}
+.cc-card:hover,.cc-card:focus-visible{border-color:var(--accent);transform:translateY(-1px)}
+.cc-card:active{transform:scale(.985)}
+.cc-card .cc-i{font-size:22px;color:var(--accent);line-height:1}
+.cc-card b{font-size:17px;line-height:1.2;margin-top:6px}
+.cc-card small{color:var(--muted);font-size:12.5px}
+.cc-card em{font-style:normal;font-size:12px;color:var(--muted);opacity:.8}
+.cc-small{min-height:92px}
+@media(min-width:900px){.cc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* xarici API qapısı */
+#apiGate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.62)}
+#apiGate .gate-box{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 24px 70px #0009}
+#apiGate h3{margin:0 0 10px}
+#apiGate .gate-who{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:10px}
+#apiGate .gate-who b{font-size:17px}
+#apiGate .gate-who span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+#apiGate .gate-row{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+#apiGate .gate-row button.b{margin:0;width:100%;padding:12px}
+/* masaüstü: sabit sol menyu */
+@media(min-width:1000px){
+  body{padding-left:320px}
+  #drawer{transform:none!important;width:320px;box-shadow:none;transition:none}
+  #ov{display:none}
+  #menu{display:none}
+  body.dopen{overflow:hidden}
+  header{padding-left:16px}
+}

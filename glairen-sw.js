@@ -1,6 +1,6 @@
 // Glairen — çevrimdışı önbellek. Dosya adı eklerseniz FILES listesine de ekleyin.
 // Dosyaları değiştirdiğinizde CACHE adındaki sürüm numarasını artırın.
-const CACHE = "glairen-v1120";
+const CACHE = "glairen-v1130";
 const FILES = [
   './',
   'index.html',

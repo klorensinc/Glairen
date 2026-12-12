@@ -1,5 +1,6 @@
 let STOP = false, WEB = false;
-const ABORTS = new Set(), VER = '11.1.0';
+const GLAIREN_VERSION = '11.3.0'; // YEGANƏ versiya mənbəyi: bütün interfeys, ixrac və sazlama buradan oxuyur
+const ABORTS = new Set(), VER = GLAIREN_VERSION;
 function showErr(m) { const s = document.querySelector('#status'); if (s) { s.className = 's bad'; s.textContent = '⚠ ' + m; } }
 window.addEventListener('error', e => showErr(e.message));
 window.addEventListener('unhandledrejection', e => showErr((e.reason && e.reason.message) || e.reason));
@@ -30,19 +31,72 @@ const CONFIG = {
 const $ = s => document.querySelector(s);
 const today = () => new Date().toLocaleDateString('sv');
 
-// Zaman aşımlı fetch
+// Zaman aşımlı fetch (xarici sorğu qapısı ilə)
+const GATE_OK = new Set();     // bu sessiyada icazə verilmiş xidmət host-ları
+const GATE_PENDING = new Map(); // eyni anda gələn sorğular üçün ortaq təsdiq
+const LOCAL_HOST = /^(localhost|127\.\d+\.\d+\.\d+|\[::1\]|0\.0\.0\.0|.*\.local)$/i;
+function serviceNameFor(host) {
+  try {
+    if (typeof P !== 'undefined') for (const id of Object.keys(P)) {
+      const p = P[id], u = [p.url, p.base, p.endpoint].filter(Boolean).join(' ');
+      if (u && u.indexOf(host) !== -1) return p.name || id;
+    }
+  } catch (e) {}
+  const known = { 'api.groq.com': 'Groq', 'generativelanguage.googleapis.com': 'Google Gemini', 'openrouter.ai': 'OpenRouter', 'api.mistral.ai': 'Mistral', 'api.cerebras.ai': 'Cerebras', 'api.together.xyz': 'Together AI', 'api.fireworks.ai': 'Fireworks', 'api.sambanova.ai': 'SambaNova', 'models.inference.ai.azure.com': 'GitHub Models', 'image.pollinations.ai': 'Pollinations', 'text.pollinations.ai': 'Pollinations', 'api-inference.huggingface.co': 'Hugging Face' };
+  if (known[host]) return known[host];
+  if (/workers\.dev$/.test(host)) return 'Cloudflare Worker';
+  return host;
+}
+function askExternalGate(host, name) {
+  return new Promise(resolve => {
+    const wrap = document.createElement('div');
+    wrap.id = 'apiGate'; wrap.setAttribute('role', 'alertdialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-labelledby', 'apiGateT');
+    const box = document.createElement('div'); box.className = 'gate-box';
+    const t = document.createElement('h3'); t.id = 'apiGateT'; t.textContent = 'Xarici xidmətə sorğu';
+    const who = document.createElement('div'); who.className = 'gate-who';
+    const b = document.createElement('b'); b.textContent = name; const hs = document.createElement('span'); hs.textContent = host;
+    who.append(b, hs);
+    const msg = document.createElement('p'); msg.className = 's';
+    msg.textContent = 'Mesajın bu xidmətə göndəriləcək. Provayderin kvotası və mümkün ödəniş qaydaları tətbiq olunur. Glairen özü heç bir ödəniş yaratmır; lokal rejim ödənişsiz qalır.';
+    const row = document.createElement('div'); row.className = 'gate-row';
+    const done = ok => { wrap.remove(); document.removeEventListener('keydown', onKey, true); resolve(ok); };
+    const mk = (txt, cls, fn) => { const x = document.createElement('button'); x.className = 'b ' + cls; x.textContent = txt; x.onclick = fn; return x; };
+    const no = mk('Ləğv et', 'g', () => done(false));
+    const once = mk('Bir dəfə icazə ver', '', () => done('once'));
+    const sess = mk('Bu sessiya üçün icazə ver', 'g', () => done('session'));
+    row.append(no, once, sess);
+    box.append(t, who, msg, row); wrap.append(box);
+    const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); done(false); } };
+    document.addEventListener('keydown', onKey, true);
+    wrap.addEventListener('click', e => { if (e.target === wrap) done(false); });
+    document.body.appendChild(wrap);
+    once.focus();
+  });
+}
+function externalGate(u) {
+  let host = '';
+  try { const x = new URL(u, location.href); if (x.origin === location.origin) return null; host = x.hostname; } catch (e) { return null; }
+  if (LOCAL_HOST.test(host)) return null;
+  if (typeof S === 'undefined' || !S.intelligencePrefs || !S.intelligencePrefs.confirmExternal) return null;
+  if (GATE_OK.has(host)) return null;
+  if (GATE_PENDING.has(host)) return GATE_PENDING.get(host).then(r => { if (!r) throw new Error('Xarici sorğu ləğv edildi.'); });
+  const pr = askExternalGate(host, serviceNameFor(host)).then(r => { GATE_PENDING.delete(host); if (r === 'session') GATE_OK.add(host); return r; });
+  GATE_PENDING.set(host, pr);
+  return pr.then(r => { if (!r) throw new Error('Xarici sorğu ləğv edildi.'); });
+}
 const _fetch = window.fetch.bind(window);
 window.fetch = (url, opt = {}) => {
-  const c = new AbortController();
-  ABORTS.add(c);
   const u = String(url);
-  let external = false;
-  try { external = new URL(u, location.href).origin !== location.origin; } catch (e) {}
-  if (external && typeof S !== 'undefined' && S.intelligencePrefs && S.intelligencePrefs.confirmExternal && !window.confirm('Glairen xarici xidmətə sorğu göndərəcək. Provayderin kvotası və mümkün ödəniş qaydaları tətbiq olunur. Davam edilsin?')) return Promise.reject(new Error('Xarici sorğu ləğv edildi.'));
-  const remoteAgent = (S.cloudflareUrl && u.startsWith(S.cloudflareUrl)) || (S.fccUrl && u.startsWith(S.fccUrl));
-  const ms = opt.body instanceof FormData ? CONFIG.TRANSCRIBE_TIMEOUT_MS : (remoteAgent || /hf-inference|flash-image/.test(u) ? 90000 : CONFIG.TIMEOUT_MS);
-  const t = setTimeout(() => c.abort(), ms);
-  return _fetch(url, Object.assign({}, opt, { signal: c.signal })).finally(() => { clearTimeout(t); ABORTS.delete(c); });
+  const gate = externalGate(u);
+  const go = () => {
+    const c = new AbortController();
+    ABORTS.add(c);
+    const remoteAgent = (S.cloudflareUrl && u.startsWith(S.cloudflareUrl)) || (S.fccUrl && u.startsWith(S.fccUrl));
+    const ms = opt.body instanceof FormData ? CONFIG.TRANSCRIBE_TIMEOUT_MS : (remoteAgent || /hf-inference|flash-image/.test(u) ? 90000 : CONFIG.TIMEOUT_MS);
+    const t = setTimeout(() => c.abort(), ms);
+    return _fetch(url, Object.assign({}, opt, { signal: c.signal })).finally(() => { clearTimeout(t); ABORTS.delete(c); });
+  };
+  return gate ? gate.then(go) : go();
 };
 
 /* ---------- Kayıt (IndexedDB; glairen-db.js əvvəlcədən yükləyir) ---------- */
@@ -1479,17 +1533,20 @@ if ($('#planmode')) $('#planmode').onchange = () => { S.planMode = $('#planmode'
 if ($('#cmpmode')) $('#cmpmode').onchange = () => { S.cmp = $('#cmpmode').checked; save(); chipUpd(); };
 
 /* ---------- Ekranlar ve yan menü ---------- */
-let curView = 'chat';
+let curView = 'chat', curPage = null;
 function setTitle() {
-  $('#ttl').textContent = curView === 'settings' ? tl('Parametrlər') : curView === 'v7' ? 'Glairen Studio' : curView === 'v4' ? 'Glairen v10.2.0'  : (cur() ? cur().title : CONFIG.APP_NAME);
+  $('#ttl').textContent = curView === 'settings' ? tl('Parametrlər') : curView === 'v7' ? 'Glairen Studio' : curView === 'v4' ? 'Glairen v' + GLAIREN_VERSION : curView === 'v5' ? 'İdarəetmə mərkəzi' : (cur() ? cur().title : CONFIG.APP_NAME);
+  if (curPage && PAGES[curPage] && (curView === PAGES[curPage].v)) $('#ttl').textContent = PAGES[curPage].title;
   renderModelBadge();
 }
 function view(v) {
-  curView = v;
+  curView = v === 'center' ? 'v5' : v;
   $('#v1').classList.toggle('hide', v !== 'chat');
   $('#v2').classList.toggle('hide', v !== 'settings');
   $('#v3').classList.toggle('hide', v !== 'v7');
   $('#v4').classList.toggle('hide', v !== 'v4');
+  $('#v5').classList.toggle('hide', v !== 'center');
+  if (v === 'center') { curPage = 'center'; clearFocus(); renderControlCenter(); }
   setTitle();
   if (v === 'settings') { renderSettings(); renderExtra(); }
   if (v === 'v7') renderV7();
@@ -1899,33 +1956,110 @@ renderModelBadge();
 $('#ov').onclick = () => setDrawer(false);
 $('#newc').onclick = newChat;
 $('#dnew').onclick = newChat;
-$('#dset').onclick = () => { view('settings'); setDrawer(false); };
+$('#dset').onclick = () => openPage('settings');
+/* ---------- Modular Control Center: hər xidmət ayrıca səhifə ---------- */
+const PAGES = {
+  api:       { v: 'settings', title: 'API Keys & Providers', icon: '⚿', desc: 'API açarları və provayderlər', show: ['.security-note', '#prov'], hideInner: ['#provider-fcc'] },
+  coding:    { v: 'settings', title: 'Coding Tools / FCC', icon: '⌘', desc: 'Proqramlaşdırma alətləri', show: ['#prov'], onlyInner: ['#prov', '#provider-fcc'], note: 'FCC yalnız ayrıca yerləşdirilmiş HTTPS coding-agent serveri qoşulduqda işləyir. Avtomatik OpenRouter keçidi bağlıdır.' },
+  settings:  { v: 'settings', title: 'Settings', icon: '⚙', desc: 'Persona, şablonlar, yönləndirici', hide: ['.security-note', '#prov', '#bk', '#pinset', '#reset', '#delall'] },
+  backup:    { v: 'settings', title: 'Security & Backup', icon: '⬡', desc: 'Yedək, PIN, silmə', show: ['.security-note', '#bk', '#pinset', '#delall', '#reset'] },
+  models:    { v: 'v7', title: 'Models & Router', icon: '◈', desc: 'Modellər və marşrutlaşdırma', show: ['#v7route', '#mgMonitor', '#mgBench'], parts: ['mgMonitor', 'mgBench'] },
+  agents:    { v: 'v7', title: 'Agents & Skills', icon: '◎', desc: 'Agentlər və bacarıqlar', show: ['#v7multi', '#skillsSection', '#v7judge'] },
+  memory:    { v: 'v7', title: 'Memory & Knowledge', icon: '◉', desc: 'Knowledge Graph və yaddaş', show: ['#kgSection'] },
+  workspaces:{ v: 'v7', title: 'Workspace-lər', icon: '▣', desc: 'İş sahələri', show: ['#v7wsSection'] },
+  studios:   { v: 'v7', title: 'Photo · Video · Music · Docs', icon: '▧', desc: 'Yaradıcı studiya', show: ['#v7studiosSection'] },
+  tools:     { v: 'v7', title: 'Tools', icon: '⚒', desc: 'Ümumi alətlər', show: ['#mgUsage', '#mgBackup'], parts: ['mgUsage', 'mgBackup'] },
+  plugins:   { v: 'v7', title: 'Plugins & Extensions', icon: '⧉', desc: 'Plaginlər', show: ['#mgPlugins'], parts: ['mgPlugins'] },
+  workflows: { v: 'v7', title: 'Workflow Builder', icon: '⌁', desc: 'İş axınları', show: ['#mgWorkflows'], parts: ['mgWorkflows'] },
+  prompts:   { v: 'v7', title: 'Prompt Library', icon: '▤', desc: 'Prompt kitabxanası', show: ['#mgPrompts'], parts: ['mgPrompts'] },
+  upgrade:   { v: 'v4', title: 'Ultimate Upgrade', icon: '✦', desc: 'Axtarış, bilik bazası, keyfiyyət', show: ['.v7hero', '#uSearchSection', '#uVaultSection', '#uQualitySection', '#uPlannerSection', '#uCodeSection', '#uPrivacySection', '#uOfflineSection'] },
+  command:   { v: 'v4', title: 'Command Center', icon: '⌂', desc: 'Modulların xülasəsi', show: ['#v103Command'] },
+  voice:     { v: 'v4', title: 'Voice Studio', icon: '♬', desc: 'Səs alətləri', show: ['#v103Voice'] },
+  projects:  { v: 'v4', title: 'Project Manager', icon: '▦', desc: 'Layihələr', show: ['#v103Projects'] },
+  writing:   { v: 'v4', title: 'Writing Studio', icon: '✎', desc: 'Yazı studiyası', show: ['#v103Writing'] },
+  research:  { v: 'v4', title: 'Research Lab', icon: '⌕', desc: 'Tədqiqat', show: ['#v103Research'] },
+  finance:   { v: 'v4', title: 'Finance Tracker', icon: '₼', desc: 'Büdcə', show: ['#v103Finance'] },
+  core:      { v: 'v4', title: 'Intelligence Core', icon: '◉', desc: 'Sistem sağlamlığı', show: ['#v103Core'] },
+  nextgen:   { v: 'v4', title: 'Next Generation AI', icon: '✧', desc: '20 modul', show: ['section[id^="v11"]'] }
+};
+const CC_ORDER = ['api', 'models', 'agents', 'coding', 'tools', 'plugins', 'workflows', 'prompts'];
+const CC_SYSTEM = ['studios', 'memory', 'settings', 'backup'];
+function mainOf(v) { return $({ settings: '#v2', v7: '#v3', v4: '#v4', center: '#v5' }[v]); }
+function topChild(main, el) { while (el && el.parentElement !== main) el = el.parentElement; return el; }
+function clearFocus() {
+  document.querySelectorAll('main[data-page]').forEach(m => m.removeAttribute('data-page'));
+  document.querySelectorAll('.pg-hide').forEach(e => e.classList.remove('pg-hide'));
+  document.querySelectorAll('.pg-parts').forEach(e => e.classList.remove('pg-parts'));
+  const bar = $('#pageBar'); if (bar) bar.remove();
+}
+function renderPageBar(main, def) {
+  let bar = $('#pageBar'); if (bar) bar.remove();
+  bar = document.createElement('div'); bar.id = 'pageBar'; bar.className = 'pagebar';
+  const back = document.createElement('button'); back.className = 'b g'; back.type = 'button'; back.textContent = '← İdarəetmə mərkəzi';
+  back.onclick = () => openPage('center');
+  const t = document.createElement('div'); t.className = 'pagebar-t';
+  const h = document.createElement('b'); h.textContent = def.title;
+  const sm = document.createElement('small'); sm.textContent = def.desc || ''; t.append(h, sm);
+  const v = document.createElement('span'); v.className = 'pagebar-v'; v.textContent = 'v' + GLAIREN_VERSION;
+  bar.append(back, t, v);
+  main.prepend(bar);
+}
+function applyFocus(key) {
+  const def = PAGES[key], main = mainOf(def.v);
+  clearFocus();
+  main.dataset.page = key;
+  const keep = new Set(), drop = new Set();
+  (def.show || []).forEach(sel => main.querySelectorAll(sel).forEach(e => { const t = topChild(main, e); if (t) keep.add(t); }));
+  (def.hide || []).forEach(sel => main.querySelectorAll(sel).forEach(e => { const t = topChild(main, e); if (t) drop.add(t); }));
+  [...main.children].forEach(ch => {
+    const hide = def.show ? !keep.has(ch) : drop.has(ch);
+    ch.classList.toggle('pg-hide', hide);
+  });
+  if (def.parts) {
+    const sec = $('#v7mgmtSection'); if (sec) { sec.classList.add('pg-parts'); sec.querySelectorAll('.mgpart').forEach(p => p.classList.toggle('pg-hide', def.parts.indexOf(p.id) === -1)); }
+  }
+  renderPageBar(main, def);
+  main.scrollTop = 0;
+}
+function openPage(key, opts) {
+  if (key === 'center') { view('center'); setDrawer(false); setNavActive('center'); setTimeout(() => { try { history.replaceState(history.state, '', '#/center'); } catch (e) {} }, 160); setTitle(); return; }
+  const def = PAGES[key]; if (!def) return;
+  curPage = key;
+  view(def.v);
+  applyFocus(key);
+  setTitle();
+  setNavActive(key);
+  setDrawer(false);
+  setTimeout(() => { try { history.replaceState(history.state, '', '#/' + key); } catch (e) {} }, 160);
+  if (def.note) setTimeout(() => toast(def.note), 220);
+}
+function setNavActive(key) {
+  document.querySelectorAll('#navItems [data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === key));
+}
+function renderControlCenter() {
+  const g = $('#ccGrid'); if (!g) return;
+  g.replaceChildren();
+  const add = (k, big) => {
+    const d = PAGES[k]; if (!d) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'cc-card' + (big ? '' : ' cc-small'); b.dataset.page = k;
+    const i = document.createElement('span'); i.className = 'cc-i'; i.textContent = d.icon;
+    const t = document.createElement('b'); t.textContent = d.title;
+    const s = document.createElement('small'); s.textContent = 'Ayrıca idarəetmə səhifəsi';
+    const x = document.createElement('em'); x.textContent = d.desc;
+    b.append(i, t, s, x); b.onclick = () => openPage(k); g.append(b);
+  };
+  CC_ORDER.forEach(k => add(k, true));
+  const lbl = document.createElement('div'); lbl.className = 'cc-label'; lbl.textContent = 'Sistem və studiyalar'; g.append(lbl);
+  CC_SYSTEM.forEach(k => add(k, false));
+}
+function applyVersionLabels() {
+  document.querySelectorAll('[data-ver]').forEach(e => { e.textContent = 'v' + (e.dataset.ver === 'short' ? GLAIREN_VERSION.split('.').slice(0, 2).join('.') : GLAIREN_VERSION); });
+  document.title = 'Glairen v' + GLAIREN_VERSION;
+}
 function navigateMenu(key) {
-  const close = () => setDrawer(false);
-  const jump = (v, id) => { view(v); close(); setTimeout(() => { const el = id && document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); };
-  if (key === 'chat') { newChat(); return; }
-  if (key === 'history') { view('chat'); renderDrawer(); $('#dsearch').focus(); $('#dlist').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
-  if (key === 'api' || key === 'settings') { jump('settings', key === 'api' ? 'prov' : 'v2'); return; }
-  if (key === 'memory') { jump('v7', 'kgSection'); return; }
-  if (key === 'backup') { jump('settings', 'bk'); return; }
-  if (key === 'upgrade') { jump('v4', 'uSearchSection'); return; }
-  if (key === 'command') { jump('v4', 'v103Command'); return; }
-  if (key === 'voice') { jump('v4', 'v103Voice'); return; }
-  if (key === 'projects') { jump('v4', 'v103Projects'); return; }
-  if (key === 'writing') { jump('v4', 'v103Writing'); return; }
-  if (key === 'research') { jump('v4', 'v103Research'); return; }
-  if (key === 'finance') { jump('v4', 'v103Finance'); return; }
-  if (key === 'core') { jump('v4', 'v103Core'); return; }
-  if (key === 'workspaces') { jump('v7', 'v7wsSection'); return; }
-  if (key === 'models') { jump('v7', 'v7route'); return; }
-  if (key === 'agents') { jump('v7', 'skillsSection'); return; }
-  if (key === 'studios') { jump('v7', 'v7studiosSection'); return; }
-  if (key === 'plugins') { jump('v7', 'pgList'); return; }
-  if (key === 'workflows') { jump('v7', 'wfSelect'); return; }
-  if (key === 'prompts') { jump('v7', 'plList'); return; }
-  if (key === 'tools') { jump('v7', 'v7mgmtSection'); return; }
-  if (key === 'coding') { jump('settings', 'provider-fcc'); setTimeout(() => toast('FCC yalnız ayrıca yerləşdirilmiş HTTPS coding-agent serveri qoşulduqda işləyir. Avtomatik OpenRouter keçidi bağlıdır.'), 220); return; }
-  if (key === 'nextgen') { jump('v4', 'v11Hub'); return; }
+  if (key === 'chat') { clearFocus(); newChat(); setNavActive(null); return; }
+  if (key === 'history') { clearFocus(); view('chat'); setDrawer(false); renderDrawer(); $('#dsearch').focus(); $('#dlist').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
+  if (key === 'center' || PAGES[key]) { openPage(key); return; }
 }
 document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => navigateMenu(b.dataset.nav)));
 if ($('#navSearch')) $('#navSearch').addEventListener('input', () => {
@@ -1933,7 +2067,7 @@ if ($('#navSearch')) $('#navSearch').addEventListener('input', () => {
   document.querySelectorAll('#navItems [data-nav]').forEach(b => { b.hidden = !!q && !b.textContent.toLowerCase().includes(q); });
   document.querySelectorAll('#navItems .nav-group-label').forEach(l => { let n = l.nextElementSibling, found = false; while (n && !n.classList.contains('nav-group-label')) { if (n.matches('[data-nav]') && !n.hidden) found = true; n = n.nextElementSibling; } l.hidden = !!q && !found; });
 });
-$('#dv7').onclick = () => { view('v7'); setDrawer(false); };
+$('#dv7').onclick = () => { clearFocus(); curPage = null; view('v7'); setDrawer(false); setNavActive(null); };
 $('#go').onclick = send;
 $('#apps').onclick = () => {
   const p = $('#q').value.trim();
@@ -2668,7 +2802,7 @@ if ('serviceWorker' in navigator) {
 
 
 /* =========================================================
-   Glairen v10.2.0 — Ultimate Upgrade (local-first)
+   Glairen — Ultimate Upgrade (local-first)
    ========================================================= */
 function uEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function uDownload(name, text, type='application/json') {
@@ -2806,7 +2940,7 @@ let v103Recognition=null;
 $('#v103VoiceStart').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('#v103VoiceStatus').textContent='Bu brauzerdə nitq tanıma dəstəklənmir.';return;}try{v103Recognition=new SR();v103Recognition.lang=$('#v103VoiceLang').value;v103Recognition.continuous=true;v103Recognition.interimResults=true;v103Recognition.onresult=e=>{let final='';for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)final+=e.results[i][0].transcript+' ';if(final)$('#v103VoiceText').value=($('#v103VoiceText').value+' '+final).trim();};v103Recognition.onerror=e=>$('#v103VoiceStatus').textContent='Nitq xətası: '+e.error;v103Recognition.onend=()=>$('#v103VoiceStatus').textContent='Dinləmə dayandı.';v103Recognition.start();$('#v103VoiceStatus').textContent='Dinləyir…';}catch(e){$('#v103VoiceStatus').textContent=e.message;}};
 $('#v103VoiceStop').onclick=()=>{if(v103Recognition)v103Recognition.stop();};$('#v103VoiceClear').onclick=()=>{$('#v103VoiceText').value='';};$('#v103Speak').onclick=()=>{if(!('speechSynthesis'in window))return toast('Nitq sintezi dəstəklənmir.');const text=$('#v103VoiceText').value.trim();if(!text)return toast('Səsləndirmək üçün mətn yaz.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=$('#v103VoiceLang').value;speechSynthesis.speak(u);};
 $('#v103CoreSave').onclick=()=>{S.intelligencePrefs={localOnly:true,confirmExternal:$('#v103ConfirmExternal').checked};save();v103RenderCore();toast('Lokal idarəetmə seçimləri saxlanıldı.');};
-document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.jump)?.scrollIntoView({behavior:'smooth',block:'start'}));
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>jumpToId(b.dataset.jump));
 function renderV103(){v103RenderCommand();v103RenderProjects();v103RenderWriting();v103RenderResearch();v103RenderFinance();v103RenderCore();}
 renderV103();
 window.addEventListener('online',()=>{if($('#v103CoreInfo'))v103RenderCore();});window.addEventListener('offline',()=>{if($('#v103CoreInfo'))v103RenderCore();});
@@ -3006,4 +3140,23 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!==
   };
   renderResearch();renderCreative();renderCost();
   document.querySelectorAll('[data-jump]').forEach(b=>{if(!b.dataset.v11JumpBound){b.dataset.v11JumpBound='1';b.addEventListener('click',()=>setTimeout(renderOS,0));}});
+})();
+
+/* ---------- v11.3.0 Modular Control Center: başlanğıc ---------- */
+function jumpToId(id) {
+  const scroll = el => setTimeout(() => el && el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 90);
+  const el = document.getElementById(id);
+  if (el && el.offsetParent !== null) { scroll(el); return; }
+  for (const key of Object.keys(PAGES)) {
+    const def = PAGES[key];
+    if ((def.show || []).some(sel => { const n = document.querySelector(sel); return n && el && n.contains(el); })) { openPage(key); scroll(el); return; }
+  }
+  scroll(el);
+}
+(function initModular() {
+  applyVersionLabels();
+  document.querySelectorAll('main section.v7panel > h3').forEach(h => { h.textContent = h.textContent.replace(/^\d+\.\s+/, ''); });
+  const fromHash = () => { const k = (location.hash.match(/^#\/([\w-]+)$/) || [])[1]; if (k && (k === 'center' || PAGES[k])) openPage(k); };
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 })();

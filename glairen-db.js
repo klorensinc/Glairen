@@ -108,7 +108,7 @@
 
   init().then(() => {
     const s = document.createElement('script');
-    s.src = 'glairen-app.js?v=1120';
+    s.src = 'glairen-app.js?v=1130';
     s.onerror = () => { document.body.insertAdjacentHTML('afterbegin', '<p style="padding:16px;color:#f87171">Glairen yüklənmədi. Səhifəni yeniləyin.</p>'); };
     document.body.appendChild(s);
   });
