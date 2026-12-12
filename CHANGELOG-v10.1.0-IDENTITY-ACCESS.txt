@@ -1,0 +1,5 @@
+Glairen v10.1.0 — Identity & Access
+
+Added registration, email verification, Argon2id password hashing, JWT access tokens, opaque refresh-token rotation, session listing/revocation, logout-all, password reset/change, SMTP email delivery, audit log, rate-limited auth routes, role field, Prisma migration and setup documentation.
+
+Production deployment still requires valid SMTP credentials, HTTPS, secure refresh-token transport (HttpOnly cookie/BFF), CSRF controls for cookie transport, and environment-specific secrets. Automated tests and dependency installation/build should be run in a Node 22 environment.

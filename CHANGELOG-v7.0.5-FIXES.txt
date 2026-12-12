@@ -1,0 +1,24 @@
+Glairen v7.0.5 – Fixes (APInex configuration intentionally unchanged)
+
+Fixed
+- Repaired malformed multi-line JavaScript string literals in Studio and Workflow prompts; the main application script now passes Node syntax validation.
+- Connected newly created chats to the currently active Workspace.
+- Filtered the chat drawer to the active Workspace.
+- Applied Workspace notes as additional system instructions to normal chat requests.
+- Made existing chats without Workspace metadata migrate to the default Workspace.
+- On Workspace switching, clears a current chat that belongs to another Workspace and refreshes the chat list.
+- When deleting a Workspace, moves its chats into the remaining active Workspace instead of orphaning them.
+- Added per-step Workflow error handling and reliable button re-enabling.
+- Corrected CSV export extension and MIME type.
+- Clarified in the UI that current Studio modules generate AI content/prompts and do not themselves render audio, images, or video.
+- Clarified that the current Plugin list is a local instruction/toggle list, not an external plugin integration framework.
+- Full backup now includes active Workspace metadata.
+
+Not changed
+- APInex URL, model, key configuration, provider definition, and related behavior were left untouched.
+
+Validation
+- Node syntax checks passed for glairen-app.js, glairen-db.js, and glairen-sw.js.
+- Manifest JSON validation passed.
+- Static test suite passed.
+- Full Playwright browser test could not run in this environment because browser navigation is blocked by the execution policy; this is not a product test result.

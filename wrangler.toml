@@ -1,0 +1,7 @@
+name = "glairen-ai-gateway"
+main = "worker.js"
+compatibility_date = "2026-12-12"
+
+[vars]
+ALLOWED_ORIGINS = "https://klorensinc.github.io"
+APINEX_BASE_URL = "https://api.apinex.bond/v1"

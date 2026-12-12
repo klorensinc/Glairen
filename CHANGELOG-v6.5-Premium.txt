@@ -1,0 +1,20 @@
+Glairen v6.5 Premium
+
+Bu buraxılış v6.4 bazasını və mövcud istifadəçi məlumatlarının uyğunluğunu qorumaq məqsədilə hazırlanıb.
+
+Yeniliklər
+- Premium vizual cilalama: daha aydın kartlar, fokus vəziyyətləri, mobil/desktop ölçülənməsi və azaldılmış animasiya seçiminə hörmət.
+- Araşdırma rejimi: aktiv olduqda veb axtarışını işə salır və modelə sübutları, mənbələri və qeyri-müəyyənliyi ayırmağı tapşırır.
+- Strukturlaşdırılmış tapşırıq rejimi: plan, məhdudiyyətlər və təsdiq tələb edən addımları aydın göstərir; xarici əməliyyatları icra etdiyini iddia etmir.
+- AI Arena seçimi parametrlərdə görünür; mövcud iki-model müqayisə mexanizmi ilə işləyir.
+- Yedəkləmə yaradılmış şəkilləri də daxil edir; geri yükləmə dəstəklənən şəkil formatlarını IndexedDB-yə qaytarır.
+- Şəkil IndexedDB yazılması transaction tamamlanana qədər gözləyir.
+- PIN üçün minimum 4 simvol yoxlaması əlavə edilib.
+- PIN təhlükəsizliyi barədə parametrlərdəki mətn dəqiqləşdirilib: bu versiyada PIN API açarlarını şifrələyir, söhbətləri və digər məlumatları yox.
+- Service Worker keş versiyası artırılıb.
+
+Məhdudiyyətlər və qeydlər
+- Mövcud API provayderləri, modellər və onların pulsuz kvotaları provayderlərin şərtlərindən asılıdır.
+- Araşdırma rejiminin mənbə keyfiyyəti seçilmiş provayderin axtarış imkanından asılıdır.
+- Strukturlaşdırılmış tapşırıq rejimi planlaşdırma təlimatıdır; müstəqil kompüter/veb agenti deyil.
+- Brauzer əsaslı avtomatlaşdırılmış testlər bu mühitdə Chromium binarisi olmadığı üçün işə salına bilmədi. JavaScript sintaksisi və JSON yoxlamaları aparılıb.

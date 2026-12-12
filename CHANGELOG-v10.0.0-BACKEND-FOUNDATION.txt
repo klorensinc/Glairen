@@ -1,0 +1,11 @@
+Glairen v10.0.0 — Backend Foundation
+
+- Added a separate NestJS 11 + TypeScript modular-monolith backend foundation.
+- Added environment validation, security headers, strict CORS allowlist, global DTO validation and baseline throttling.
+- Added versioned API health endpoint.
+- Added PostgreSQL/pgvector schema and initial migration for users, sessions, conversations, messages, usage events and memory items.
+- Added Redis + PostgreSQL Docker Compose development infrastructure.
+- Added architecture and Azerbaijani setup documentation.
+- Preserved the existing v9.1 frontend, Cloudflare Worker and static-site workflow.
+
+Not yet implemented: public authentication endpoints, AI orchestration endpoints, persistent memory APIs, background queues, object storage, billing, production deployment and Cloudflare integration. These remain gated until implemented and tested.

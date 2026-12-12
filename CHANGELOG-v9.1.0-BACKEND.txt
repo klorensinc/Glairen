@@ -1,0 +1,15 @@
+GLAIREN v9.1.0 BACKEND
+
+- Added a hardened Cloudflare Workers gateway for Cloudflare Workers AI and APInex.
+- Added separate GLAIREN_GATEWAY_TOKEN client authentication and upstream provider secrets.
+- Restricted CORS to configured origins; restricted methods and endpoint paths.
+- Added request body size limit, timeout, no-store responses, and sanitized upstream errors.
+- Added /health endpoint and Azerbaijani deployment guide.
+- Removed a hard-coded APInex API key from the frontend bundle.
+- Updated dynamic app script cache-busting to v91.
+- Existing frontend providers and local IndexedDB chat storage remain unchanged.
+
+IMPORTANT
+- Rotate any APInex key that was previously embedded in source code if it was real.
+- Set Cloudflare Worker Secrets before using the gateway.
+- The gateway does not yet provide user accounts, billing, persistent rate limiting, or cloud chat sync.

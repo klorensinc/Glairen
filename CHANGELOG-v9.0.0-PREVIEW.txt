@@ -1,0 +1,14 @@
+GLAIREN v9.0.0 PREVIEW
+
+DESIGN
+- Midnight Blue palette; Minimal Professional layout.
+- Dark and Light themes supported using the existing theme toggle.
+- Refined sidebar, cards, controls, chat bubbles and composer.
+- Responsive launchpad with Research, Create, Code and Analyze shortcuts.
+- Advanced restrained motion with reduced-motion accessibility support.
+
+COMPATIBILITY
+- Existing API providers, routing, IndexedDB storage, chat history, settings,
+  backup, studios, workflows and other v8 functionality retained.
+- Launchpad shortcuts only prefill the existing task selector and composer.
+- This is a front-end visual preview, not a claim of new backend functionality.

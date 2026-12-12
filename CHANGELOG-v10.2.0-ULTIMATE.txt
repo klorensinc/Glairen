@@ -1,0 +1,23 @@
+Glairen v10.2.0 — Ultimate Upgrade
+
+YENİ MODULLAR
+1. Smart Chat Search — söhbət başlığı və mesaj məzmunu üzrə lokal axtarış, tarix filtri və pin idarəsi.
+2. Personal Knowledge Vault — TXT, MD, CSV, JSON və PDF mətninin lokal bilik bazasına əlavə edilməsi; sənəd mətnini yeni söhbətə ötürmək.
+3. AI Quality Lab — konfiqurasiya olunmuş iki AI provayderini eyni promptla sınaqdan keçirmək.
+4. Daily AI Planner — tapşırıqlar, prioritetlər, son tarixlər, tamamlanma statusu və CSV ixracı.
+5. Code Lab — kod baxışı, debug, izah, kod yaratma və test promptları.
+6. Privacy Center — lokal məlumatların sayı/statusu, API açarları daxil edilmədən məlumat ixracı, açarları silmək və seçilmiş şəxsi məlumatları təmizləmək.
+7. Offline Mode — PWA/Service Worker statusu və tətbiq qabığının offline keşini yeniləmək.
+
+MƏXFİLİK VƏ XƏRC
+- Yeni modullar lokal-first yanaşma ilə işləyir; yeni backend server tələb olunmur.
+- Söhbətlər, sənəd mətnləri və tapşırıqlar brauzer yaddaşında qalır.
+- PDF mətn çıxarışı üçün PDF.js ilk dəfə CDN-dən yüklənə bilər; bu, yalnız PDF idxalı zamanı internet tələb edir.
+- AI Quality Lab və AI sorğuları mövcud provayder API açarlarından istifadə edir. Provayder kvotaları və mümkün ödəniş qaydaları qüvvədə qalır.
+- Offline rejim lokal məlumatları göstərə bilər; AI provayderlərinə sorğu üçün internet lazımdır.
+- API açarları yedək və Privacy Center ixrac faylına daxil edilmir.
+- Mövcud tam yedək/geri yükləmə axınına yeni sənədlər və tapşırıqlar da əlavə edilib; söhbət şəkilləri də köhnə yedək mexanizmi ilə saxlanılır.
+
+MÖVCUD MƏLUMATLAR
+- Mövcud IndexedDB/localStorage strukturu qorunur; yeni məlumatlar əvvəlki state obyektinə əlavə edilir.
+- Mövcud söhbətlər, API parametrləri, Workspace və əvvəlki modullar saxlanılır.

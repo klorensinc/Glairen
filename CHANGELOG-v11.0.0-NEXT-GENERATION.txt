@@ -1,0 +1,22 @@
+Glairen v11.0.0 — Next Generation AI
+
+1. Agent Mode — mərhələli plan və istifadəçi təsdiqi ilə mövcud AI sorğusu.
+2. Multimodal AI — mövcud media əlavələri və PDF/Vault axınlarına vahid giriş.
+3. Smart Model Router — konfiqurasiya olunmuş provayderlərin sıralanması.
+4. Memory Graph 2.0 — mövcud lokal Knowledge Graph-ə inteqrasiya.
+5. Research Browser — veb axtarışını xarici brauzer səhifəsində açır.
+6. Automation Center — lokal xatırlatmalar və tamamlanma statusu.
+7. Dynamic Dashboard — seçilə bilən lokal göstəricilər.
+8. Security Lab — HTTPS, PIN, açar şifrələməsi və məxfilik parametrlərinin lokal auditi.
+9. Visual Thinking — Mermaid mind-map yaratma və ixrac.
+10. Learning Academy — Python, AI promptları və rəqəmsal təhlükəsizlik üzrə qısa dərslər.
+11. Plugin Ecosystem — mövcud Extension Hub/Workflow Builder-ə inteqrasiya.
+12. System Intelligence — brauzer yaddaşı, bağlantı və lokal state diaqnostikası.
+
+MƏHDUDİYYƏTLƏR
+- Yeni modullar lokal-first işləyir; yeni server və abunə tələb etmir.
+- AI sorğuları mövcud API açarları və provayder kvotalarına tabedir.
+- Research Browser avtomatik mənbə doğrulaması etmir.
+- Xatırlatmalar serverdə deyil, brauzerdə saxlanılır; brauzer bağlı olduqda bildiriş zəmanəti yoxdur.
+- Video analizi və avtomatik xarici agent əməliyyatları bu versiyada təmin edilmir.
+- Yeniləmədən əvvəl Backup Center vasitəsilə yedək alın.

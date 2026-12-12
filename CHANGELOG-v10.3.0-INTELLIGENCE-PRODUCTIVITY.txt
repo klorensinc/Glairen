@@ -1,0 +1,21 @@
+Glairen v10.3.0 — Intelligence & Productivity
+
+YENİLİKLƏR
+1. Command Center — lokal modul statistikası və sürətli keçidlər.
+2. Voice Studio — brauzer SpeechRecognition / SpeechSynthesis dəstəyi; mövcudluq brauzerdən asılıdır.
+3. Project Manager — layihə yaratmaq, status dəyişmək və silmək.
+4. Writing Studio — qaralama saxlamaq, açmaq, TXT ixracı və mövcud AI provayderinə göndərmək.
+5. Research Lab — URL və qeydləri lokal saxlamaq, AI araşdırma planına ötürmək. Mənbələr avtomatik yoxlanmır.
+6. Finance Tracker — gəlir/xərc qeydləri, AZN cəmi və CSV ixracı; bank inteqrasiyası deyil.
+7. Intelligence Core — lokal-first və xarici sorğu təsdiqi üçün tətbiqdaxili seçimlər və status.
+8. Workflow Builder, Creative Studio və Extension Hub mövcud modullarla inteqrasiya olunmuş istifadə ssenariləri kimi saxlanılır.
+9. PWA/Offline — mövcud manifest və Service Worker yenilənib; ilk quraşdırma/yeniləmə üçün internet və HTTPS tələb olunur.
+10. Bütün yeni struktur məlumatları backup/restore paketinə daxil edilib.
+
+MƏXFİLİK VƏ XƏRC
+- Yeni layihə, qaralama, araşdırma və maliyyə qeydləri brauzerdə saxlanılır.
+- Server, hesab və aylıq abunə tələb olunmur.
+- Voice recognition bəzi brauzerlərdə onlayn nitq xidməti istifadə edə bilər.
+- AI ilə yazı/araşdırma funksiyaları mövcud API açarları və provayder kvotası/qiymətlərindən asılıdır.
+- Intelligence Core seçimləri provayderin öz şərtlərini və mövcud AI sorğularının davranışını avtomatik dəyişmir.
+- Bu yeniləmə real cihazda/hostinqdə son istifadəçi qəbul sınağı deyil; yayımdan əvvəl ehtiyat nüsxə alın.

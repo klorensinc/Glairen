@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="Glairen: pulsuz süni intellekt servisləri arasında ağıllı yönləndirici.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Glairen">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="glairen-manifest.json">
+<link rel="icon" type="image/png" href="glairen-icon-192.png">
+<link rel="apple-touch-icon" href="glairen-icon-192.png">
+<title>Glairen v11.2.0</title>
+<link rel="stylesheet" href="glairen-style.css?v=1120">
+</head>
+<body>
+
+<div id="ov"></div>
+<aside id="drawer">
+  <div class="dh">
+    <img src="glairen-icon-192.png" alt="" width="28" height="28">
+    <span>Glairen <small class="s">v11.2.0</small></span>
+  </div>
+  <div class="nav-search"><span>⌕</span><input id="navSearch" placeholder="Menyu daxilində axtar…" aria-label="Menyu daxilində axtar"></div>
+  <div class="nav-group-label">WORKSPACE</div>
+  <div id="navItems">
+    <button class="nav-item" data-nav="chat"><span class="ni">✎</span><span>Yeni söhbət</span></button>
+    <button class="nav-item" data-nav="upgrade"><span class="ni">✦</span><span>Ultimate Upgrade</span><em>NEW</em></button>
+    <button class="nav-item" data-nav="command"><span class="ni">⌂</span><span>Command Center</span><em>NEW</em></button>
+    <button class="nav-item" data-nav="voice"><span class="ni">♬</span><span>Voice Studio</span></button>
+    <button class="nav-item" data-nav="projects"><span class="ni">▦</span><span>Project Manager</span></button>
+    <button class="nav-item" data-nav="writing"><span class="ni">✎</span><span>Writing Studio</span></button>
+    <button class="nav-item" data-nav="research"><span class="ni">⌕</span><span>Research Lab</span></button>
+    <button class="nav-item" data-nav="finance"><span class="ni">₼</span><span>Finance Tracker</span></button>
+    <button class="nav-item" data-nav="core"><span class="ni">◉</span><span>Intelligence Core</span></button>
+    <button class="nav-item" data-nav="nextgen"><span class="ni">✧</span><span>Next Generation AI · v11</span><em>NEW</em></button>
+    <button class="nav-item" data-nav="history"><span class="ni">▤</span><span>Keçmiş söhbətlər</span></button>
+    <button class="nav-item" data-nav="workspaces"><span class="ni">▣</span><span>Workspace-lər</span></button>
+    <div class="nav-group-label">AI MANAGEMENT</div>
+    <button class="nav-item" data-nav="api"><span class="ni">⚿</span><span>API Keys & Providers</span></button>
+    <button class="nav-item" data-nav="models"><span class="ni">◈</span><span>Models & Router</span></button>
+    <button class="nav-item" data-nav="agents"><span class="ni">◎</span><span>Agents & Skills</span></button>
+    <button class="nav-item" data-nav="coding"><span class="ni">⌘</span><span>Coding Tools / FCC</span><em>CLOUD</em></button>
+    <div class="nav-group-label">TOOLS & EXTENSIONS</div>
+    <button class="nav-item" data-nav="tools"><span class="ni">⚒</span><span>Tools</span></button>
+    <button class="nav-item" data-nav="plugins"><span class="ni">⧉</span><span>Plugins & Extensions</span><em>LOCAL</em></button>
+    <button class="nav-item" data-nav="workflows"><span class="ni">⌁</span><span>Workflow Builder</span></button>
+    <button class="nav-item" data-nav="prompts"><span class="ni">▧</span><span>Prompt Library</span></button>
+    <div class="nav-group-label">CREATIVE STUDIO</div>
+    <button class="nav-item" data-nav="studios"><span class="ni">▧</span><span>Photo · Video · Music · Docs</span></button>
+    <div class="nav-group-label">SYSTEM</div>
+    <button class="nav-item" data-nav="memory"><span class="ni">◉</span><span>Memory & Knowledge</span></button>
+    <button class="nav-item" data-nav="settings"><span class="ni">⚙</span><span>Settings</span></button>
+    <button class="nav-item" data-nav="backup"><span class="ni">⬡</span><span>Security & Backup</span></button>
+  </div>
+  <div class="nav-group-label history-label">RECENT CHATS</div>
+  <button class="item nb" id="dnew">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    <span>Yeni söhbət</span>
+  </button>
+  <div class="lbl">Son istifadə olunanlar</div>
+  <input id="dsearch" placeholder="Söhbətlərdə axtar">
+  <div id="dlist"></div>
+  <div class="dfoot">
+    <button class="item nb" id="dv7"><span>✦</span><span>Glairen v11.2.0 Studio</span></button>
+    <button class="item nb" id="dset">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+      <span>Parametrlər</span>
+    </button>
+  </div>
+</aside>
+
+<header>
+  <button id="menu" aria-label="Menyu">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+  <span id="ttl">Glairen</span><span id="modelBadge" class="model-badge" title="Cari söhbətin modeli">AUTO</span>
+  <button id="lang" class="chip" aria-label="Dil">AZ</button>
+  <button id="theme" aria-label="Tema">◐</button>
+  <button id="newc" aria-label="Yeni söhbət">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+  </button>
+</header>
+
+<div id="lmenu" class="hide"></div>
+<div id="sheet" class="hide"><div id="sheetbox"></div></div>
+<main id="v1">
+  <div id="msgs"></div>
+  <div id="status" class="s"></div>
+  <div class="composer card">
+    <div id="slash" class="hide" role="listbox" aria-label="Şablonlar"></div>
+    <div id="achip" class="hide"></div>
+    <textarea id="q" placeholder="Nə etmək istəyirsiniz?"></textarea>
+    <div id="fbox" class="hide"><div class="s">Səs faylı (Səs → mətn üçün)</div><input type="file" id="f" accept="audio/*,video/*"></div>
+    <input type="file" id="af" class="hide">
+    <input type="checkbox" id="web" class="hide">
+    <div class="bar">
+      <button class="rb" id="plus" aria-label="Əlavə et"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+      <select id="task">
+      <option value="auto">Avtomatik seç</option>
+      <option value="text">Mətn</option>
+      <option value="code">Kod</option>
+      <option value="image">Şəkil yarat</option>
+      <option value="transcribe">Səs → mətn</option>
+    </select>
+      <span class="grow"></span>
+      <button class="rb" id="mic" aria-label="Danış"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <button class="rb hide" id="stop" aria-label="Dayandır"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+      <button class="rb send" id="go" aria-label="Göndər"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </div>
+    <div class="btns"><button class="b g" id="apps">Söhbət tətbiqlərində aç</button></div>
+  </div>
+</main>
+
+<main id="v2" class="hide">
+  <div class="card s security-note">
+    Məlumatlar əsasən bu cihazın brauzer yaddaşında saxlanılır. PIN aktiv olduqda API açarları AES-GCM ilə şifrələnir; söhbətlər və digər məlumatlar bu versiyada ayrıca şifrələnmir. API açarları yalnız seçdiyiniz AI provayderinə sorğu göndərilərkən ötürülür. Yedəklərinizdə həssas məlumat ola bilər — onları təhlükəsiz saxlayın.
+  </div>
+  <div id="prov"></div>
+  <div class="card"><h3>Persona və yaddaş</h3>
+    <select id="persona">
+      <option value="default">Standart</option>
+      <option value="translator">Tərcüməçi</option>
+      <option value="coder">Kod müəllimi</option>
+      <option value="brief">Qısa cavab</option>
+      <option value="editor">Redaktor</option>
+    </select>
+    <textarea id="sysin" placeholder="Öz təlimatınız (istəyə bağlı)"></textarea>
+    <textarea id="memin" placeholder="Yaddaş: sizin haqqınızda faktlar (ad, peşə, üslub tərcihi…)"></textarea>
+    <div class="s">Bu mətnlər hər sorğuya sistem təlimatı kimi əlavə olunur. Yalnız bu telefonda saxlanılır.</div>
+  </div>
+  <div class="card"><h3>Avtomatik yaddaş</h3>
+    <label class="chk"><input type="checkbox" id="automem"> Mənim haqqımda faktları söhbətdən özü yadda saxla</label>
+    <div class="s">Mesajınızda ad, peşə, yaşadığınız yer, tərcih kimi sabit faktlar olsa, model onları çıxarıb saxlayır (belə hər mesaj üçün 1 əlavə sorğu). Şifrə, açar, sağlamlıq və maliyyə məlumatı saxlanmır. Yanlışı ✕ ilə silə bilərsiniz.</div>
+    <div id="factlist"></div>
+    <input id="factin" placeholder="Fakt əlavə et" maxlength="120">
+    <button class="b" id="factadd">Əlavə et</button><button class="b r hide" id="factclr">Faktları sil</button>
+  </div>
+  <div class="card"><h3>Şablonlar (/)</h3>
+    <div class="s">Yazı qutusuna / yazın və hazır promptu seçin. [Mötərizə] içindəki hissə seçilmiş olur, üstündən yazın.</div>
+    <div id="tpllist"></div>
+    <input id="tplk" placeholder="Ad (məs. cavab)" maxlength="24">
+    <textarea id="tplt" placeholder="Prompt mətni"></textarea>
+    <button class="b" id="tpladd">Əlavə et</button>
+  </div>
+  <div class="card"><h3>Yönləndirici və oxunuş</h3>
+    <label class="chk"><input type="checkbox" id="smart"> Ağıllı sıra (ən sürətli və etibarlı servis birinci)</label>
+    <label class="chk"><input type="checkbox" id="readurl"> Linkləri avtomatik oxu</label>
+    <label class="chk"><input type="checkbox" id="deepdoc"> Uzun sənədləri geniş oxu (3x limit)</label>
+    <label class="chk"><input type="checkbox" id="researchmode"> Premium araşdırma rejimi (veb axtarışı və mənbə yönümlü cavab)</label>
+    <label class="chk"><input type="checkbox" id="planmode"> Strukturlaşdırılmış tapşırıq planı</label>
+    <label class="chk"><input type="checkbox" id="cmpmode"> AI Arena — iki modelin cavabını müqayisə et</label>
+    <label class="s" for="fsize">Şrift ölçüsü</label>
+    <select id="fsize">
+      <option value="s">Kiçik</option>
+      <option value="m">Normal</option>
+      <option value="l">Böyük</option>
+    </select>
+    <h3>Statistika</h3>
+    <div id="stats"></div>
+  </div>
+  <button class="b hide" id="install">Tətbiqi quraşdır</button>
+  <div class="card"><h3>Söhbət tətbiqləri (yarı avtomatik)</h3>
+    <div class="s">Kvotası dolan tətbiqi "Doldu" kimi işarələyin. Ertəsi gün özü açılır.</div>
+    <div id="appset"></div>
+  </div>
+  <div class="card"><h3>Yedək</h3><div class="s">Söhbətlər, parametrlər və saxlanmış yaradılmış şəkillər JSON faylına daxil edilir. API açarları daxil edilmir. Şəkillər yedəyin ölçüsünü artıra bilər.</div>
+    <div id="stinfo" class="s"></div>
+    <button class="b" id="bk">Yedəklə</button><button class="b g" id="rs">Geri yüklə</button><input type="file" id="rsf" accept=".json,application/json" class="hide">
+  </div>
+  <div class="card"><h3>PIN kilidi</h3><div class="s">Proqram açılanda PIN soruşulur. Boş saxlayıb təsdiq etsəniz PIN silinir.</div>
+    <label class="chk"><input type="checkbox" id="autolock"> Arxa planda / boş dayananda PIN ilə kilidlə</label>
+    <input id="pinin" type="password" inputmode="numeric" minlength="4" autocomplete="new-password" placeholder="PIN (ən azı 4 simvol)"><button class="b" id="pinset">Təsdiq et</button>
+  </div>
+  <button class="b r" id="reset">Bugünkü sayğacları sıfırla</button>
+  <button class="b r" id="delall">Bütün söhbətləri sil</button>
+</main>
+
+
+<main id="v3" class="hide v7main">
+  <div class="v7hero card"><div class="v7eyebrow">GLAIREN · NEXT GENERATION</div><h2>Glairen v11.2.0 Studio</h2><p class="s">Minimal AI workspace · Create · Explore · Innovate</p><div id="v7health" class="v7health"></div></div>
+  <section class="card v7panel"><h3>1. Multi-Agent System</h3><p class="s">Bir tapşırıq fərqli AI provayderlərində Research, Writer, Analyst və Reviewer mərhələlərindən keçir. Hər mərhələ ayrıca API sorğusudur.</p><textarea id="v7task" placeholder="Agentlər üçün tapşırığı yazın…"></textarea><label class="chk"><input type="checkbox" id="v7four" checked> Dörd agentin hamısını işə sal</label><button class="b" id="v7run">Agent iş axınını başlat</button><div id="v7agents" class="v7results"></div></section>
+  <section class="card v7panel" id="skillsSection">
+    <h3>Agents & Skills</h3>
+    <p class="s">Skill-lər söhbətə əlavə olunan təlimat paketləridir. Aktiv etdiyiniz skill həmin söhbətin AI sistem təlimatına daxil edilir. Skill-lər bu cihazda saxlanılır.</p>
+    <input id="skillName" maxlength="48" placeholder="Skill adı (məs. Senior Code Reviewer)">
+    <textarea id="skillInstructions" maxlength="3000" placeholder="Skill təlimatları: rol, qaydalar, cavab formatı…"></textarea>
+    <button class="b" id="skillAdd">Skill yarat</button>
+    <div id="skillList" class="v7results"></div>
+  </section>
+  <section class="card v7panel"><h3>2. Smart Model Router 2.0</h3><p class="s">Mövcud açarları, gündəlik kvota vəziyyətini və Glairen-də ölçülmüş cavab sürəti/uğur statistikasını nəzərə alır. Provayder qiymətləri API-dən gəlmədiyi üçün xərc müqayisəsi göstərilmir.</p><button class="b g" id="v7route">Mövcud modelləri qiymətləndir</button><div id="v7routes" class="v7results"></div></section>
+  <section class="card v7panel"><h3>3. AI Judge</h3><p class="s">İki cavabı müqayisə edir, fakt yoxlaması tələb edən məqamları, ziddiyyətləri və cavabın aydınlığını qiymətləndirir. Bu, avtomatik həqiqət zəmanəti deyil.</p><textarea id="v7a" placeholder="Birinci AI cavabı…"></textarea><textarea id="v7b" placeholder="İkinci AI cavabı…"></textarea><button class="b" id="v7judge">Cavabları qiymətləndir</button><div id="v7verdict" class="v7results"></div></section>
+  <section class="card v7panel" id="kgSection"><h3>4. Knowledge Graph</h3><p class="s">Əlaqələri açıq şəkildə özünüz əlavə edin. Məlumatlar bu brauzerdə saxlanılır; avtomatik söhbət skanı və təsdiqsiz fakt çıxarışı edilmir.</p><div class="v7grid"><input id="kgnode" maxlength="80" placeholder="Anlayış / fakt"><button class="b" id="kgadd">Düyün əlavə et</button></div><div class="v7grid"><select id="kgfrom"></select><input id="kglabel" maxlength="60" placeholder="Əlaqə (məs. istifadə edir)"><select id="kgto"></select></div><button class="b g" id="kgedge">Əlaqə yarat</button><div id="kgview" class="kgview"></div></section>
+  
+  <section class="card v7panel" id="v7wsSection">
+    <h3>5. Glairen Workspace (İş sahələri)</h3>
+    <p class="s">Ayrı iş sahələri yaradın və keçid edin: söhbətlər, təlimatlar və qeydlər hər iş sahəsinə uyğun təşkil olunur.</p>
+    <div class="v7grid">
+      <select id="wsSelect"></select>
+      <button class="b g" id="wsSwitch">Keçid et</button>
+    </div>
+    <div class="v7grid">
+      <input id="wsName" maxlength="40" placeholder="Yeni iş sahəsi (məs. Musiqi layihəsi)">
+      <button class="b" id="wsAdd">Yarat</button>
+    </div>
+    <textarea id="wsNote" placeholder="Bu iş sahəsi üçün xüsusi təlimat / qeydlər…"></textarea>
+    <div class="v7actions">
+      <button class="b" id="wsSaveNote">Qeydi saxla</button>
+      <button class="b r" id="wsDel">İş sahəsini sil</button>
+    </div>
+    <div id="wsList" class="v7results"></div>
+  </section>
+
+  <section class="card v7panel" id="v7studiosSection">
+    <h3>6. Yeni yaradıcı modullar (Studios)</h3>
+    <p class="s">Musiqi, vizual, video və sənəd tapşırıqları üçün AI məzmunu və prompt hazırlayır. Bu modullar hazırda birbaşa audio/şəkil/video render mühərriki deyil; nəticəni mətn və ya Markdown/CSV kimi ixrac edir.</p>
+    <div class="v7tabs" role="tablist">
+      <button class="b sttab on" data-st="music">Music Studio</button>
+      <button class="b g sttab" data-st="photo">Photo Lab</button>
+      <button class="b g sttab" data-st="video">Video Studio</button>
+      <button class="b g sttab" data-st="doc">Document Studio</button>
+    </div>
+    <textarea id="stInput" placeholder="İdeya, mövzu, mahnı sözü, ssenari və ya sənəd məzmununu yazın…"></textarea>
+    <div class="v7grid">
+      <input id="stExtra" placeholder="Əlavə parametr (məs. janr/tempo, üslub/fon, müddət, format: md/html/csv)">
+      <button class="b" id="stRun">Generasiya et</button>
+    </div>
+    <div class="v7actions">
+      <button class="b g" id="stToChat">Çata göndər</button>
+      <button class="b g" id="stExport">Fayl kimi yüklə</button>
+    </div>
+    <div id="stOut" class="v7results"></div>
+    <div id="stGallery" class="v7results"></div>
+  </section>
+
+  <section class="card v7panel" id="v7mgmtSection">
+    <h3>7. Peşəkar idarəetmə sistemi</h3>
+    <p class="s">Provayder monitorinqi, API idarəetməsi, statistika, qovluqlu Prompt Library Pro, Workflow Builder, Backup Center, Model Benchmark və Plugin System.</p>
+
+    <h4>Provider Monitor & API Manager</h4>
+    <div class="v7actions">
+      <button class="b g" id="pmRefresh">Vəziyyəti yenilə</button>
+      <button class="b r" id="pmClearExhausted">Kvota bloklarını aç</button>
+    </div>
+    <div id="pmList" class="v7results"></div>
+
+    <h4>Usage Analytics</h4>
+    <div id="uaSummary" class="v7results"></div>
+
+    <h4>Prompt Library Pro (Qovluqlarla)</h4>
+    <div class="v7grid">
+      <select id="plFolderFilter">
+        <option value="">Bütün qovluqlar</option>
+        <option value="Ümumi">Ümumi</option>
+        <option value="Kod">Kod</option>
+        <option value="Musiqi">Musiqi</option>
+        <option value="Dizayn">Dizayn</option>
+        <option value="Araşdırma">Araşdırma</option>
+      </select>
+      <input id="plSearch" placeholder="Prompt axtar…">
+    </div>
+    <div class="v7grid">
+      <input id="plTitle" maxlength="40" placeholder="Prompt adı">
+      <select id="plFolder">
+        <option value="Ümumi">Ümumi</option>
+        <option value="Kod">Kod</option>
+        <option value="Musiqi">Musiqi</option>
+        <option value="Dizayn">Dizayn</option>
+        <option value="Araşdırma">Araşdırma</option>
+      </select>
+    </div>
+    <textarea id="plBody" placeholder="Prompt mətni…"></textarea>
+    <button class="b" id="plAdd">Prompt əlavə et</button>
+    <div id="plList" class="v7results"></div>
+
+    <h4>Workflow Builder</h4>
+    <input id="wfName" maxlength="50" placeholder="İş axını adı (məs. Araşdırma → Xülasə → Plan)">
+    <textarea id="wfSteps" placeholder="Hər sətir bir addım olsun (məs. Addım 1: Mövzunu araşdır
+Addım 2: Əsas nəticələri çıxar)"></textarea>
+    <div class="v7actions">
+      <button class="b" id="wfSave">İş axınını saxla</button>
+      <button class="b g" id="wfRun">Seçiləni işə sal</button>
+    </div>
+    <select id="wfSelect"></select>
+    <div id="wfOut" class="v7results"></div>
+
+    <h4>Backup Center</h4>
+    <div class="v7actions">
+      <button class="b" id="bcExportFull">Tam JSON Yedək (v8.0.0)</button>
+      <button class="b g" id="bcSealInfo">PIN / Təhlükəsizlik statusu</button>
+    </div>
+    <div id="bcStatus" class="s"></div>
+
+    <h4>Model Benchmark</h4>
+    <input id="bmPrompt" value="2 cümlə ilə süni intellektin faydalarını yaz və 1 Python funksiyası göstər.">
+    <button class="b g" id="bmRun">Modelləri sürət/nəticə üzrə sına</button>
+    <div id="bmOut" class="v7results"></div>
+
+    <h4>Plugin qeydləri (lokal)</h4>
+    <p class="s">Bu siyahı hazırda aktiv/deaktiv edilən lokal təlimat qeydləridir; xarici plugin API-si və üçüncü tərəf inteqrasiyası deyil.</p>
+    <input id="pgName" maxlength="40" placeholder="Plugin adı (məs. JSON Formatlayıcı)">
+    <input id="pgDesc" maxlength="100" placeholder="Qısa təsvir / təlimat">
+    <button class="b" id="pgAdd">Plugin əlavə et</button>
+    <div id="pgList" class="v7results"></div>
+  </section>
+
+  <div class="s v7foot">v8.0 Free Edition qurulur. Multi-Agent və AI Judge üçün bir neçə provayder açarı tövsiyə olunur. Sorğular seçilmiş provayderlərə göndərilir; provayderlərin öz məxfilik və kvota qaydaları tətbiq olunur.</div>
+</main>
+
+<main id="v4" class="hide v7main upgrade-main">
+  <div class="v7hero card"><div class="v7eyebrow">GLAIREN · NEXT GENERATION AI</div><h2>Glairen v11.2.0</h2><p class="s">Yerli məhsuldarlıq mərkəzi · şəxsi biliklər · təhlükəsizlik · offline dəstək</p><div id="uHealth" class="v7health"></div></div>
+  <section class="card v7panel" id="uSearchSection"><h3>1. Smart Chat Search</h3><p class="s">Söhbət başlıqları və mesaj məzmunu üzrə axtarış. Nəticələr bu cihazdan çıxmır.</p><input id="uSearch" placeholder="Söz, ifadə və ya mövzu axtar…"><div class="v7grid"><select id="uSearchDate"><option value="all">Bütün tarixlər</option><option value="7">Son 7 gün</option><option value="30">Son 30 gün</option><option value="pinned">Yalnız sancaq qoyulanlar</option></select><button class="b g" id="uSearchClear">Təmizlə</button></div><div id="uSearchResults" class="v7results"></div></section>
+  <section class="card v7panel" id="uVaultSection"><h3>2. Personal Knowledge Vault</h3><p class="s">TXT, MD, CSV, JSON və PDF fayllarından mətn çıxarılır və brauzerdə saxlanılır. Fayllar serverə yüklənmir. PDF oxuma ilk dəfə internet bağlantısı tələb edə bilər.</p><input id="uVaultFile" type="file" accept=".txt,.md,.csv,.json,.pdf,text/plain,text/markdown,text/csv,application/json,application/pdf"><input id="uVaultTitle" maxlength="80" placeholder="Sənəd adı (istəyə bağlı)"><button class="b" id="uVaultAdd">Bilik bazasına əlavə et</button><input id="uVaultSearch" placeholder="Sənədlərdə axtar…"><div id="uVaultList" class="v7results"></div></section>
+  <section class="card v7panel" id="uQualitySection"><h3>3. AI Quality Lab</h3><p class="s">Eyni promptu iki mövcud provayderdə sına və cavabları müqayisə et. Yalnız konfiqurasiya etdiyin API açarlarından istifadə olunur; ödənişsiz model seçimi zəmanətli deyil, provayder kvotası tətbiq olunur.</p><textarea id="uQualityPrompt" placeholder="Müqayisə ediləcək tapşırıq…"></textarea><button class="b" id="uQualityRun">İki modeli sına</button><div id="uQualityOut" class="v7results"></div></section>
+  <section class="card v7panel" id="uPlannerSection"><h3>4. Daily AI Planner</h3><p class="s">Tapşırıqlar, prioritetlər və son tarixlər yalnız bu cihazda saxlanılır.</p><input id="uTaskTitle" maxlength="120" placeholder="Tapşırıq adı"><div class="v7grid"><select id="uTaskPriority"><option value="normal">Normal prioritet</option><option value="high">Yüksək prioritet</option><option value="low">Aşağı prioritet</option></select><input id="uTaskDate" type="date"></div><textarea id="uTaskNote" placeholder="Qeyd (istəyə bağlı)"></textarea><button class="b" id="uTaskAdd">Tapşırıq əlavə et</button><div class="v7actions"><button class="b g" id="uTaskExport">Tapşırıqları CSV ixrac et</button><button class="b g" id="uTaskSuggest">AI ilə plan hazırla</button></div><div id="uTaskList" class="v7results"></div></section>
+  <section class="card v7panel" id="uCodeSection"><h3>5. Code Lab</h3><p class="s">Kod yaratmaq, izah etmək, debug etmək və təhlükəsizlik baxışı üçün hazır iş sahəsi. Sorğu əsas söhbətə ötürülür; AI cavabı üçün seçilmiş provayder lazımdır.</p><select id="uCodeMode"><option value="review">Kod baxışı və təhlükəsizlik auditi</option><option value="debug">Xətanı tap və düzəlt</option><option value="explain">Kodu addım-addım izah et</option><option value="build">Kod həlli yarat</option><option value="test">Testlər yaz</option></select><input id="uCodeLang" placeholder="Dil / texnologiya (məs. JavaScript, Python)"><textarea id="uCodeInput" placeholder="Kod və ya tapşırığı bura daxil et…"></textarea><button class="b" id="uCodeRun">Code Lab sorğusunu başlat</button></section>
+  <section class="card v7panel" id="uPrivacySection"><h3>6. Privacy Center</h3><p class="s">Məlumatların harada saxlandığını yoxla və lokal məlumatlarının ehtiyat nüsxəsini çıxar. API açarları ixrac faylına daxil edilmir.</p><div id="uPrivacyInfo" class="v7results"></div><div class="v7actions"><button class="b" id="uPrivacyExport">Məlumatlarımı ixrac et</button><button class="b g" id="uPrivacyKeys">API açarlarını sil</button><button class="b r" id="uPrivacyErase">Lokal şəxsi məlumatları sil</button></div><p class="s">Qeyd: məlumatlar bu brauzerin IndexedDB yaddaşında və ya ehtiyat rejimdə localStorage-da saxlanıla bilər. Brauzer məlumatlarını təmizləmək onları silə bilər. Yedəyi təhlükəsiz saxla.</p></section>
+  <section class="card v7panel" id="uOfflineSection"><h3>7. Offline Mode</h3><p class="s">Tətbiq qabığı və lokal məlumatlar bağlantısız da açılmağa hazırlanır. AI provayderlərinə sorğu göndərmək üçün internet lazımdır.</p><div id="uOfflineInfo" class="v7results"></div><div class="v7actions"><button class="b" id="uOfflinePrepare">Offline faylları yenilə</button><button class="b g" id="uOfflineCheck">Vəziyyəti yoxla</button></div></section>
+
+  <section class="card v7panel" id="v103Command"><h3>8. Glairen Command Center</h3><p class="s">Əsas modulların xülasəsi və sürətli keçidlər. Göstəricilər yalnız bu brauzerdəki məlumatlardan hesablanır.</p><div id="v103CommandStats" class="v7grid"></div><div class="v7actions"><button class="b" data-jump="uSearchSection">Söhbət axtarışı</button><button class="b g" data-jump="uVaultSection">Bilik bazası</button><button class="b g" data-jump="uPlannerSection">Gündəlik plan</button><button class="b g" data-jump="v103Projects">Layihələr</button><button class="b g" data-jump="v103Research">Araşdırma</button></div></section>
+  <section class="card v7panel" id="v103Voice"><h3>9. Voice Studio</h3><p class="s">Brauzerin nitq tanıma və nitq sintezi imkanlarından istifadə edir. Dəstək brauzerə və dil paketlərinə görə dəyişə bilər; nitqin tanınması bəzi brauzerlərdə onlayn xidmət tələb edir.</p><div class="v7grid"><select id="v103VoiceLang"><option value="az-AZ">Azərbaycan dili</option><option value="tr-TR">Türk dili</option><option value="en-US">English</option><option value="ru-RU">Русский</option></select><button class="b" id="v103VoiceStart">Danışmağa başla</button></div><div class="v7actions"><button class="b g" id="v103VoiceStop">Dayandır</button><button class="b g" id="v103Speak">Mətni səsləndir</button><button class="b g" id="v103VoiceClear">Təmizlə</button></div><textarea id="v103VoiceText" placeholder="Danışığınız burada mətnə çevriləcək və ya səsləndirmək üçün mətn yazın…"></textarea><div id="v103VoiceStatus" class="s" aria-live="polite">Hazırdır.</div></section>
+  <section class="card v7panel" id="v103Projects"><h3>10. Project Manager</h3><p class="s">Layihələr və mərhələlər lokal saxlanılır. Tapşırıqlardan ayrıdır.</p><input id="v103ProjectName" maxlength="80" placeholder="Layihə adı"><textarea id="v103ProjectDesc" placeholder="Məqsəd və qısa qeyd"></textarea><div class="v7grid"><select id="v103ProjectStatus"><option value="active">Aktiv</option><option value="paused">Dayandırılıb</option><option value="done">Tamamlanıb</option></select><button class="b" id="v103ProjectAdd">Layihə yarat</button></div><div id="v103ProjectList" class="v7results"></div></section>
+  <section class="card v7panel" id="v103Writing"><h3>11. Writing Studio</h3><p class="s">Hazır yazı formatları və lokal qaralama. AI ilə işləmək istəsən, qaralama əsas söhbətə göndərilir.</p><div class="v7grid"><select id="v103WritingType"><option value="article">Məqalə</option><option value="email">E-poçt</option><option value="cv">CV / Tərcümeyi-hal</option><option value="report">Hesabat</option><option value="story">Hekayə</option><option value="post">Sosial media paylaşımı</option></select><input id="v103WritingTitle" maxlength="100" placeholder="Başlıq"></div><textarea id="v103WritingText" placeholder="Mətnini burada yaz…"></textarea><div class="v7actions"><button class="b" id="v103WritingSave">Qaralamanı saxla</button><button class="b g" id="v103WritingAI">AI ilə təkmilləşdir</button><button class="b g" id="v103WritingExport">TXT yüklə</button></div><div id="v103WritingList" class="v7results"></div></section>
+  <section class="card v7panel" id="v103Research"><h3>12. Research Lab</h3><p class="s">Mənbələri özün əlavə et və qeydlərini saxla. URL-lər avtomatik yüklənmir və mənbənin doğruluğu ayrıca yoxlanmalıdır.</p><input id="v103ResearchTitle" maxlength="120" placeholder="Mənbə / araşdırma başlığı"><input id="v103ResearchUrl" type="url" placeholder="https://... (istəyə bağlı)"><textarea id="v103ResearchNote" placeholder="Əsas qeydlər, sitat və ya yoxlanmalı iddia…"></textarea><div class="v7actions"><button class="b" id="v103ResearchAdd">Mənbəni saxla</button><button class="b g" id="v103ResearchBrief">Araşdırma planı yarat</button></div><div id="v103ResearchList" class="v7results"></div></section>
+  <section class="card v7panel" id="v103Finance"><h3>13. Finance Tracker</h3><p class="s">Sadə şəxsi büdcə qeydiyyatı. Məlumatlar yalnız cihazda saxlanılır; bank hesabına qoşulmur və maliyyə məsləhəti vermir.</p><div class="v7grid"><select id="v103FinanceKind"><option value="expense">Xərc</option><option value="income">Gəlir</option></select><input id="v103FinanceAmount" type="number" min="0.01" step="0.01" placeholder="Məbləğ (₼)"></div><div class="v7grid"><input id="v103FinanceCategory" maxlength="40" placeholder="Kateqoriya (məs. yemək)"><input id="v103FinanceDate" type="date"></div><input id="v103FinanceNote" maxlength="120" placeholder="Qeyd (istəyə bağlı)"><div class="v7actions"><button class="b" id="v103FinanceAdd">Qeyd əlavə et</button><button class="b g" id="v103FinanceExport">CSV ixracı</button></div><div id="v103FinanceSummary" class="v7result"></div><div id="v103FinanceList" class="v7results"></div></section>
+  <section class="card v7panel" id="v103Core"><h3>14. Glairen Intelligence Core</h3><p class="s">Modullar arasında ortaq lokal məlumat qaydaları və sistem sağlamlığı. Bu, yeni AI modeli deyil; mövcud modulları birləşdirən tətbiqdaxili idarəetmə qatıdır.</p><div id="v103CoreInfo" class="v7results"></div><p class="s">Yeni modul qeydləri lokal brauzer yaddaşında saxlanılır; bu yeniləmədə serverə sinxronizasiya yoxdur.</p><label class="chk"><input type="checkbox" id="v103ConfirmExternal" checked> Xarici AI/API sorğusundan əvvəl təsdiq istə</label><button class="b" id="v103CoreSave">Qaydaları saxla</button><p class="s">Mövcud AI sorğuları əvvəlki provayder parametrlərinə tabedir. Bu seçimlər provayder hesabının ödəniş və məxfilik qaydalarını dəyişmir.</p></section>
+
+  <section class="card v7panel" id="v11Hub">
+    <div class="v7eyebrow">GLAIREN · NEXT GENERATION AI</div><h2>Glairen v11.2</h2>
+    <p class="s">20 modul · lokal-first · pulsuz istifadə prioriteti. Xarici AI sorğuları yalnız mövcud provayder açarları ilə işləyir.</p>
+    <div class="v7grid" id="v11Stats"></div>
+  </section>
+  <section class="card v7panel" id="v11Agent"><h3>1. Agent Mode</h3><p class="s">Tapşırığı mərhələlərə ayırır və təsdiqinlə mövcud AI provayderinə göndərir. Özbaşına xarici əməliyyat etmir.</p><textarea id="v11AgentTask" placeholder="Məqsədi və gözlənilən nəticəni yaz..."></textarea><div class="v7actions"><button class="b" id="v11AgentPlan">Plan hazırla</button><button class="b g" id="v11AgentRun">Planı AI ilə icra et</button></div><div id="v11AgentOut" class="v7results"></div></section>
+  <section class="card v7panel" id="v11Multi"><h3>2. Multimodal AI</h3><p class="s">Mətn, şəkil, PDF və səs materiallarını mövcud chat əlavələri və Personal Knowledge Vault ilə işlət. Video fayl analizi avtomatik aktiv deyil.</p><div class="v7actions"><button class="b" data-jump="uVaultSection">Sənəd və PDF əlavə et</button><button class="b g" id="v11NewChat">Yeni AI söhbəti</button></div><div class="s">Dəstək seçilmiş provayderin model və API imkanlarından asılıdır.</div></section>
+  <section class="card v7panel" id="v11Router"><h3>3. Smart Model Router</h3><p class="s">Tapşırıq növünə görə mövcud provayderlərin prioritet sırasını göstərir. Yeni ödənişli xidmət qoşulmur.</p><label for="v11RouterTask">Tapşırıq növü</label><select id="v11RouterTask"><option value="text">Mətn</option><option value="code">Kod</option><option value="image">Şəkil təhlili</option><option value="transcribe">Səs transkripsiyası</option></select><div id="v11RouterOut" class="v7results"></div><button class="b" id="v11RouterRefresh">Provayderləri yoxla</button><button class="b g" data-jump="v7route">Router parametrləri</button></section>
+  <section class="card v7panel" id="v11Memory"><h3>4. Memory Graph 2.0</h3><p class="s">Mövcud Knowledge Graph əlaqələrini göstərir. Yeni qraf məlumatı avtomatik uydurmur.</p><div class="v7actions"><button class="b" data-jump="kgSection">Yaddaş qrafını aç</button><button class="b g" data-jump="kgSection">Memory bölməsi</button></div><div id="v11MemoryInfo" class="s"></div><input id="v11MemorySearch" placeholder="Yaddaş qrafında axtar…"><button class="b" id="v11MemorySearchBtn">Yaddaşda axtar</button><div id="v11MemorySearchOut" class="v7results"></div></section>
+  <section class="card v7panel" id="v11Research"><h3>5. Research Browser</h3><p class="s">Axtarış sorğusunu brauzerdə açır; nəticələri avtomatik oxumur və mənbə doğruluğunu təsdiqləmir. Qeydlər Research Lab-da saxlanıla bilər.</p><input id="v11ResearchQuery" placeholder="Araşdırılacaq mövzu"><div class="v7actions"><button class="b" id="v11ResearchGo">Vebdə axtar</button><button class="b g" id="v11ResearchSave">Sorğunu saxla</button><button class="b g" data-jump="v103Research">Araşdırma qeydləri</button></div><div id="v11ResearchSaved" class="v7results"></div></section>
+  <section class="card v7panel" id="v11Automation"><h3>6. Automation Center</h3><p class="s">Xatırlatmalar bu cihazda saxlanılır. Bildirişlər yalnız brauzer dəstəklədikdə və tətbiq işlək/açıq olduqda yoxlanır; server cron xidməti deyil.</p><input id="v11AutoTitle" maxlength="100" placeholder="Xatırlatma"><input id="v11AutoAt" type="datetime-local"><button class="b" id="v11AutoAdd">Xatırlatma yarat</button><div id="v11AutoList" class="v7results"></div></section>
+  <section class="card v7panel" id="v11Dashboard"><h3>7. Dynamic Dashboard</h3><p class="s">Seçilən lokal göstəricilər paneldə görünür.</p><div class="v7grid"><label class="chk"><input type="checkbox" id="v11WChats" checked> Söhbətlər</label><label class="chk"><input type="checkbox" id="v11WTasks" checked> Tapşırıqlar</label><label class="chk"><input type="checkbox" id="v11WProjects" checked> Layihələr</label><label class="chk"><input type="checkbox" id="v11WNotes" checked> Araşdırma qeydləri</label></div><button class="b" id="v11DashSave">Paneli yenilə</button><div id="v11DashOut" class="v7grid"></div></section>
+  <section class="card v7panel" id="v11Security"><h3>8. Security Lab</h3><p class="s">Lokal konfiqurasiya auditi. Bu, antivirus, penetrasiya testi və ya server təhlükəsizlik sertifikatı deyil.</p><button class="b" id="v11SecurityRun">Təhlükəsizlik yoxlaması</button><div id="v11SecurityOut" class="v7results"></div></section>
+  <section class="card v7panel" id="v11Visual"><h3>9. Visual Thinking</h3><p class="s">Mövzunu strukturlaşdırılmış mind-map/flowchart mətninə çevir və Mermaid kimi ixrac et.</p><textarea id="v11VisualInput" placeholder="Mərkəzi ideya və alt mövzular..."></textarea><button class="b" id="v11VisualMake">Xəritə yarat</button><button class="b g" id="v11VisualExport">Mermaid faylını ixrac et</button><pre id="v11VisualOut" class="v7result" style="white-space:pre-wrap"></pre></section>
+  <section class="card v7panel" id="v11Academy"><h3>10. Learning Academy</h3><p class="s">Qısa dərslər və özünü yoxlama. Nəticələr lokal saxlanılır.</p><select id="v11Lesson"><option value="python">Python əsasları</option><option value="ai">AI və prompt yazımı</option><option value="security">Rəqəmsal təhlükəsizlik</option></select><button class="b" id="v11LessonStart">Dərsi aç</button><div id="v11LessonOut" class="v7result"></div></section>
+  <section class="card v7panel" id="v11Plugins"><h3>11. Plugin Ecosystem</h3><p class="s">Mövcud lokal Extension Hub və Workflow Builder. Plugin yalnız ayrıca quraşdırılıb icazə verildikdə işləyir.</p><div class="v7actions"><button class="b" data-jump="pgList">Extension Hub</button><button class="b g" data-jump="wfSelect">Workflow Builder</button></div></section>
+  <section class="card v7panel" id="v11System"><h3>12. System Intelligence</h3><p class="s">Performans və yaddaş vəziyyətinin brauzer səviyyəsində diaqnostikası.</p><button class="b" id="v11SystemRun">Diaqnostika et</button><div id="v11SystemOut" class="v7results"></div></section>
+
+
+  <section class="card v7panel" id="v11OS"><h3>13. Glairen AI OS</h3><p class="s">20 modulun vahid lokal idarəetmə paneli. Göstəricilər mövcud brauzer məlumatlarından hesablanır.</p><div id="v11OSStatus" class="v7grid"></div><div class="v7actions"><button class="b" data-jump="v11Agent">Agent</button><button class="b g" data-jump="v11Router">Model Router</button><button class="b g" data-jump="v11Memory">Memory Graph</button><button class="b g" data-jump="v11Workflow">Workflow</button></div></section>
+  <section class="card v7panel" id="v11Local"><h3>14. Local AI Engine</h3><p class="s">Ollama və OpenAI-uyğun lokal server üçün profil. Ünvan yalnız localhost/loopback ola bilər; bu, internetdəki pullu API-yə qoşulmur.</p><input id="v11LocalUrl" type="url" value="http://localhost:11434/v1" aria-label="Lokal AI URL"><input id="v11LocalModel" maxlength="100" placeholder="Model adı (məs. llama3.2)"><div class="v7actions"><button class="b" id="v11LocalSave">Profili saxla</button><button class="b g" id="v11LocalTest">Model siyahısını yoxla</button></div><textarea id="v11LocalPrompt" placeholder="Lokal modelə prompt..."></textarea><button class="b" id="v11LocalChat">Lokal AI ilə soruş</button><div id="v11LocalOut" class="v7result" aria-live="polite"></div></section>
+  <section class="card v7panel" id="v11Personal"><h3>15. Personal Intelligence</h3><p class="s">Özün yazdığın seçim və iş qaydaları bu cihazda saxlanılır. Məxfi məlumat və parol yazma.</p><textarea id="v11PersonalPrefs" maxlength="4000" placeholder="Məsələn: cavab dili Azərbaycan dili, qısa izah, layihə prioritetləri..."></textarea><div class="v7actions"><button class="b" id="v11PersonalSave">Seçimləri saxla</button><button class="b g" id="v11PersonalClear">Təmizlə</button></div><div id="v11PersonalOut" class="s" aria-live="polite"></div></section>
+  <section class="card v7panel" id="v11MultiAgent"><h3>16. Multi-Agent Collaboration</h3><p class="s">Tədqiqatçı, yoxlayıcı və yekunlaşdırıcı rolları üzrə bir model sorğusunda strukturlaşdırılmış iş axını yaradır. Bu, paralel müstəqil agentlər deyil; AI-yə göndərməzdən əvvəl təsdiq tələb olunur.</p><textarea id="v11MultiTask" placeholder="Bir neçə mərhələli tapşırıq..."></textarea><div class="v7actions"><button class="b" id="v11MultiPlan">Rollara böl</button><button class="b g" id="v11MultiRun">AI ilə işlət (təsdiqlə)</button></div><div id="v11MultiOut" class="v7results"></div></section>
+  <section class="card v7panel" id="v11Code"><h3>17. Code Studio</h3><p class="s">Kodun təhlükəsiz statik ilkin yoxlanması və fayl kimi ixracı. Kod brauzerdə icra edilmir.</p><select id="v11CodeLang"><option value="javascript">JavaScript</option><option value="typescript">TypeScript</option><option value="python">Python</option><option value="html">HTML</option><option value="css">CSS</option><option value="json">JSON</option></select><textarea id="v11CodeInput" placeholder="Yoxlanacaq kod..."></textarea><div class="v7actions"><button class="b" id="v11CodeAnalyze">Statik analiz et</button><button class="b g" id="v11CodeSave">Fayl kimi ixrac et</button></div><div id="v11CodeOut" class="v7results"></div></section>
+  <section class="card v7panel" id="v11Creative"><h3>18. Creative Intelligence</h3><p class="s">Yaradıcı prompt kitabxanası və promptların saxlanması. Bu panel öz-özlüyündə şəkil/video yaratmır; belə funksiya üçün ayrıca uyğun alət lazımdır.</p><textarea id="v11CreativePrompt" maxlength="3000" placeholder="Yaradıcı promptu yaz..."></textarea><button class="b" id="v11CreativeSave">Promptu saxla</button><div id="v11CreativeOut" class="v7results"></div></section>
+  <section class="card v7panel" id="v11Workflow"><h3>19. Visual Workflow Engine</h3><p class="s">Addımları ardıcıl iş axını kimi qurur və JSON-a ixrac edir; sürüklə-burax redaktoru deyil. İstifadəçi təsdiqi olmadan kod və xarici əməliyyat icra etmir.</p><input id="v11WorkflowName" maxlength="100" placeholder="Workflow adı"><textarea id="v11WorkflowSteps" placeholder="Hər sətirdə bir addım yaz..."></textarea><div class="v7actions"><button class="b" id="v11WorkflowBuild">Workflow yarat</button><button class="b g" id="v11WorkflowExport">JSON ixracı</button></div><div id="v11WorkflowOut" class="v7results"></div></section>
+  <section class="card v7panel" id="v11Cost"><h3>20. AI Cost Intelligence</h3><p class="s">Yalnız əl ilə daxil edilən xərcləri və lokal limiti izləyir. Heç bir provayderə ödəniş və ya billing sorğusu göndərilmir.</p><div class="v7grid"><input id="v11CostProvider" maxlength="80" placeholder="Provayder / qeyd"><input id="v11CostAmount" type="number" min="0" step="0.0001" placeholder="Məbləğ"></div><input id="v11CostLimit" type="number" min="0" step="0.01" placeholder="Lokal limit (0 = limitsiz)"><button class="b" id="v11CostAdd">Xərc qeyd et</button><div id="v11CostOut" class="v7results"></div></section>
+
+  <div class="s v7foot">Glairen v11.2 · Yeni məlumatlar lokal-first saxlanılır. Voice tanıma, AI və Creative Studio kimi xarici imkanlar brauzer/provayder dəstəyindən asılıdır. Server və abunə məcburi deyil.</div>
+
+</main>
+
+<div id="lock" class="hide"><div class="card"><h3>Glairen</h3><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN"><button class="b" id="lockgo">Aç</button></div></div>
+
+<script src="glairen-db.js?v=1120"></script>
+</body>
+</html>

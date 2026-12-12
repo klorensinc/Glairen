@@ -1,0 +1,99 @@
+{
+  "id": "./",
+  "name": "Glairen v11.2.0",
+  "short_name": "Glairen",
+  "description": "Glairen AI Workspace v11.2 — GitHub Pages Free-first",
+  "lang": "az",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "glairen-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "glairen-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "glairen-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "glairen-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Yeni söhbət",
+      "url": "./?a=new",
+      "icons": [
+        {
+          "src": "glairen-icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Şəkil yarat",
+      "url": "./?a=image",
+      "icons": [
+        {
+          "src": "glairen-icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Səsli söhbət",
+      "url": "./?a=voice",
+      "icons": [
+        {
+          "src": "glairen-icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "share_target": {
+    "action": "./?share=1",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "media",
+          "accept": [
+            "image/*",
+            "text/*",
+            "application/pdf",
+            ".pdf",
+            ".txt",
+            ".md"
+          ]
+        }
+      ]
+    }
+  }
+}

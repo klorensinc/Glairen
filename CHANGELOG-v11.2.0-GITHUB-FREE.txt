@@ -1,0 +1,11 @@
+Glairen v11.2.0 — GitHub Pages / Free-first stabilization
+
+- Added the missing eight feature panels: Glairen AI OS, Local AI Engine, Personal Intelligence, Multi-Agent Collaboration, Code Studio, Creative Intelligence, Visual Workflow Engine and AI Cost Intelligence.
+- Added local OpenAI-compatible chat completion support restricted to loopback URLs.
+- Integrated user-authored Personal Intelligence preferences into the assistant system instructions.
+- Fixed Smart Model Router rendering to consume the provider metadata objects returned by v7Ranked.
+- Added task-type routing selection, Memory Graph search, and Research Browser query history UI.
+- Clarified honest limitations: multi-agent is a structured single-model workflow; Creative Intelligence stores prompts; Workflow Engine exports declarative steps; Cost Intelligence is a manual local ledger.
+- Bumped static asset cache/version strings to v11.2.0.
+- Kept GitHub Pages static deployment; no paid hosting, paid API or backend requirement added.
+- Added/updated static feature tests and GitHub Actions test discovery.

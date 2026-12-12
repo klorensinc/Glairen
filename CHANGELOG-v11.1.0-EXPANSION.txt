@@ -1,0 +1,13 @@
+Glairen v11.1.0 — 20 feature expansion
+
+- Added Glairen AI OS overview and module shortcuts.
+- Added loopback-only Local AI profile and read-only model-list connectivity check.
+- Added Personal Intelligence local preference notes.
+- Added Multi-Agent role planning with explicit send confirmation.
+- Added Code Studio static inspection and source export (no code execution).
+- Added Creative Intelligence prompt library.
+- Added declarative Visual Workflow builder and JSON export (no arbitrary execution).
+- Added AI Cost Intelligence manual expense ledger and local budget threshold.
+- Improved task-aware Smart Model Router, Knowledge Graph search, Research history, notification permission UX, Security Lab, Learning Academy and System Intelligence.
+- Bumped service worker cache and PWA metadata.
+- Expanded Azerbaijani documentation and limitations.

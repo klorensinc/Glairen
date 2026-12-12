@@ -1,0 +1,20 @@
+GLAIREN v8.0.0 — FREE EDITION FOUNDATION
+
+- Cloudflare Workers AI üçün ayrıca OpenAI-uyğun Worker gateway əlavə edildi.
+- Cloudflare və istəyə bağlı APINex API açarları Worker Secrets-də saxlanıla bilər; statik GitHub Pages tətbiqinə yerləşdirilmir.
+- Birbaşa model seçimi sərtləşdirildi: seçilmiş provayderdən başqa heç bir provayder çağırılmır.
+- Birbaşa provayder uğursuz olduqda səssiz OpenRouter fallback ləğv edildi; xəta göstərilir və seçim saxlanılır.
+- FCC-nin yanlış localhost defaultu silindi; yalnız real HTTPS FCC endpoint-i ilə işləyir.
+- FCC auto-router sırasından çıxarıldı; yalnız istifadəçi birbaşa seçdikdə çağırılır.
+- APINex-in mövcud birbaşa endpoint/model inteqrasiyası saxlanıldı; istəyə bağlı Worker Secrets proxy yolu əlavə edildi.
+- Mobil qurulum və məhdudiyyətlər README-v8-AZ.md sənədində izah edildi.
+
+IMPORTANT: FCC coding-agent serveri bu arxivə daxil deyil. Worker yalnız Cloudflare Workers AI API gateway-dir.
+
+
+GLAIREN v9.0 PREVIEW - DESIGN LAYER
+- Midnight Blue + Minimal Professional visual refresh.
+- Responsive launchpad for Research, Create, Code and Analyze tasks.
+- Dark/Light theme styling and advanced but restrained motion.
+- Existing provider routing, storage, API and workspace logic preserved.
+- No new backend capabilities are implied by the visual refresh.

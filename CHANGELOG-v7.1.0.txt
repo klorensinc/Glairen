@@ -1,0 +1,12 @@
+GLAIREN v7.1.0 — PREMIUM MOBILE & DIRECT MODEL ENGINE
+
+- Yenilənmiş premium, kateqoriyalı mobil yan menyu və menyu axtarışı.
+- API Keys, Models & Router, Agents & Skills, Coding Tools, Tools, Plugins, Workflow, Prompt Library, Studios, Memory, Settings və Backup üçün naviqasiya.
+- Mövcud API açarları və provayder bağlantıları qorunur; APInex bağlantı/kredensial koduna dəyişiklik edilməyib.
+- /model provider model-id, /PROVIDER-çağır model-id, /auto, /models və /status əmrləri.
+- Model seçimi hər söhbətin özündə saxlanılır (IndexedDB mövcud chat obyektinə əlavə sahə).
+- Avtomatik və birbaşa rejimdə alternativ modelə keçməzdən əvvəl istifadəçi təsdiqi tələb olunur.
+- İmtina edilərsə alternativ model çağırılmır; ilkin seçim saxlanılır.
+- Coding Tools menyu bəndi real inteqrasiya olmadığı üçün Coming Soon kimi işarələnib.
+
+QEYD: Alternativ modelə icazə sorğusu brauzerin yerli confirm dialoqundan istifadə edir. Real provayder çağırışları və mobil brauzer testləri yayımdan əvvəl yoxlanmalıdır.

@@ -1,0 +1,18 @@
+Glairen v7.0 Preview
+
+Bu preview v6.5 Premium bazasını qoruyur və ilk v7.0 modullarını əlavə edir.
+
+Yeni modullar
+- Multi-Agent System: Research, Writer, Analyst və Reviewer mərhələləri. Hər mərhələ mövcud API açarları arasından fərqli provayder seçərək ayrıca sorğu göndərir. Mövcud provayder sayı azdırsa, yalnız mövcud provayderlər işlədilir.
+- Smart Model Router 2.0: açarı və kvotası hazır provayderləri Glairen-də ölçülmüş cavab sürəti və uğur statistikası ilə sıralayır.
+- AI Judge: istifadəçinin daxil etdiyi iki cavabı uyğunluq, məntiq, aydınlıq və ehtiyatlı fakt təqdimatı üzrə müqayisə edir. Bu qiymətləndirmə xarici fakt yoxlaması deyil.
+- Knowledge Graph: istifadəçi tərəfindən əl ilə daxil edilən düyünlər və əlaqələr IndexedDB/localStorage vasitəsilə cihazda saxlanılır. Avtomatik söhbət skanı yoxdur.
+
+Məxfilik və məhdudiyyətlər
+- Agent/Judge sorğuları seçilmiş üçüncü tərəf AI provayderlərinə ötürülür; onların məxfilik və kvota qaydaları qüvvədədir.
+- Router xərcləri müqayisə etmir: provayder qiymətləri və istifadəçi hesabının faktiki xərci bu tətbiqdə mövcud deyil.
+- Agentlər çoxmərhələli LLM çağırışlarıdır; ayrıca müstəqil agent serveri və ya kompüterə nəzarət sistemi deyil.
+- Knowledge Graph avtomatik semantik çıxarış etmir; faktlar və əlaqələr istifadəçi tərəfindən əlavə olunur.
+- Brauzer E2E testi üçün Playwright Chromium binary-si mühitdə quraşdırılmayıb. JS sintaksis, JSON və statik aktiv yoxlamaları aparılıb.
+
+Növbəti mərhələlər: Studio modulları, Workflow Builder, plugin API, Workspace, Benchmark və şifrəli yedək mərkəzinin genişləndirilməsi.
